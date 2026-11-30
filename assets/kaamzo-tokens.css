@@ -1,0 +1,33 @@
+:root {
+  /* Core */
+  --kz-charcoal: #1C1913;   /* text, primary buttons, dark cards */
+  --kz-cream: #FBF8F2;      /* page background */
+  --kz-marigold: #F5A524;   /* accent, CTAs on dark, highlights */
+  --kz-marigold-deep: #E8930C; /* logo dot */
+  --kz-amber-text: #7A4E00; /* eyebrows / links on light */
+  --kz-muted: #6F685D;      /* secondary text */
+  --kz-body: #4A443A;       /* body text */
+  --kz-border: #EFE7DA;     /* card borders */
+  --kz-success: #2E9E57;  --kz-success-text: #1D6B36;  --kz-success-bg: #E3F4E8;
+  --kz-danger: #E5484D;   --kz-danger-bg: #FFE1E1;
+  /* Scene */
+  --kz-sky: #B9D3E8; --kz-haze: #F6E2CF; --kz-sunset: #F3B47C; --kz-mustard: #F3D24E;
+  --kz-field: #7F9C48; --kz-dusk: #3B2C4A;
+  /* Trade pastels (fill / ink) */
+  --kz-electrician: #FFF0BF; --kz-electrician-ink: #6B4600;
+  --kz-plumber: #DCEBFF;     --kz-plumber-ink: #123A6B;
+  --kz-carpenter: #F6E2D2;   --kz-carpenter-ink: #6B3612;
+  --kz-painter: #FBE0EE;     --kz-painter-ink: #6B1A45;
+  --kz-mason: #EDE6DA;       --kz-mason-ink: #4A3A24;
+  --kz-tile: #DDF2EC;        --kz-tile-ink: #11524A;
+  --kz-mover: #E3E0FF;       --kz-mover-ink: #2E2470;
+  /* Type */
+  --kz-font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;   /* 400-800 */
+  --kz-font-accent: 'Instrument Serif', Georgia, serif;       /* italic accent words, big prices */
+  --kz-font-hand: 'Caveat', cursive;                          /* handwritten notes */
+  --kz-font-hindi: 'Noto Sans Devanagari', sans-serif;
+  /* Shape */
+  --kz-radius-card: 28px; --kz-radius-pill: 999px; --kz-radius-input: 16px;
+  --kz-shadow-card: 0 14px 34px rgba(90,60,20,0.06);
+}
+/* Fonts: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Noto+Sans+Devanagari:wght@500;600&display=swap */

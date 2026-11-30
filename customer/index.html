@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer – Find workers · Kaamzo</title>
+<!-- Kaamzo redesign · Find workers -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+Devanagari:wght@500;600&amp;display=swap">
+<style>body{margin:0;background:#FBF8F2}*{box-sizing:border-box}button{font:inherit;cursor:pointer}a{color:#7A4E00}input::placeholder{color:#6F685D}.mbar{display:none !important}@media (max-width:760px){.mbar{display:block !important}}</style>
+<script src="../assets/kaamzo-config.js"></script>
+<script src="../assets/kaamzo-app.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function(){ if(window.KaamzoApp) KaamzoApp.requireAuth("customer"); });</script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1C1913; background: #FBF8F2; min-height: 100vh">
+
+<div style="background:#1C1913;color:#FBF8F2">
+<div style="max-width:1320px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:12px;font-weight:700;color:#CFC6B8">kaamzo <span style="padding:2px 6px;border-radius:6px;border:1px solid #F5A524;color:#F5A524;font-size:10px">INDIA</span> · Work. Connect. Earn.</span>
+<div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+
+<button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;background:#F5A524;color:#1C1913;border-color:#F5A524"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>Install app</button>
+<button aria-label="Change city, current Ludhiana" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>Ludhiana<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button aria-label="Calibrate live GPS" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3"></path></svg>GPS ±96 m</button>
+<button aria-label="Language" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20"></path></svg>EN · हिं · ਪੰ<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button aria-label="Toggle dark mode" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button>
+<button aria-label="Audio reader: tap any text to hear it" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14"></path></svg>Audio</button>
+<button aria-label="Settings" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+</div></div></div>
+<!-- APP HEADER -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(251,248,242,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #EFE7DA">
+<div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<a href="../index.html" style="text-decoration: none; color: #1C1913; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">kaamzo<span style="color: #E8930C">.</span></a>
+<nav aria-label="Customer" style="display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EFE7DA">
+<a href="index.html" aria-current="page" style="padding: 10px 16px; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-size: 14px; font-weight: 700; text-decoration: none">Find workers</a>
+<a href="my-bookings.html" style="padding: 10px 16px; border-radius: 999px; color: #3D3830; font-size: 14px; font-weight: 700; text-decoration: none">My bookings</a>
+<a href="support.html" style="padding: 10px 16px; border-radius: 999px; color: #3D3830; font-size: 14px; font-weight: 700; text-decoration: none">Support</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<a href="post-a-job.html" style="height: 44px; padding: 0 18px; border-radius: 999px; background: #F5A524; color: #1C1913; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Post a job <span style="padding: 3px 8px; border-radius: 999px; background: #1C1913; color: #F5A524; font-size: 10px; font-weight: 800">LIVE</span></a>
+<button style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #E8D3A8; background: #FFF7E3; color: #7A4E00; font-weight: 700; font-size: 13px">Verify Gmail</button>
+<span style="display: flex; align-items: center; gap: 10px; padding-left: 6px">
+<span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 14px; font-weight: 800">[Name]</span><span style="font-size: 11px; font-weight: 700; color: #6F685D">Customer · Ludhiana</span></span>
+<span style="width: 42px; height: 42px; border-radius: 50%; background: #1C1913; color: #F5A524; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">N</span>
+</span>
+<button aria-label="Sign out" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #EFE7DA; background: #FFFFFF; color: #3D3830; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"></path></svg></button>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 28px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+
+<!-- HERO -->
+<section style="position: relative; overflow: hidden; border-radius: 36px; background: linear-gradient(180deg, #C7DCEC 0%, #F6E2CF 55%, #F7C79C 100%); padding: 44px; display: flex; flex-wrap: wrap; gap: 36px">
+<svg aria-hidden="true" viewBox="0 0 1300 220" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 160px"><path d="M0 90 C 200 40, 400 110, 650 70 C 900 30, 1100 100, 1300 60 L1300 220 L0 220 Z" fill="#A9BE72" opacity="0.7"></path><path d="M0 150 C 300 110, 600 170, 900 140 C 1100 120, 1200 150, 1300 140 L1300 220 L0 220 Z" fill="#F3D24E" opacity="0.8"></path></svg>
+<div style="position: relative; flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); font-size: 13px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2E9E57"></span>Verified local workforce · 10 km GPS live · Ludhiana</span>
+<h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 62px); line-height: 0.98; letter-spacing: -2px; font-weight: 800">Find trusted, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">verified</span> workers.</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3D3830; max-width: 560px">Aadhaar and face-ID verified electricians, plumbers, carpenters, painters and masons nearby. 20% flat platform fee, 100% UPI escrow.</p>
+<form onSubmit="{{noSubmit}}" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,0.9); box-shadow: 0 16px 40px rgba(110,70,20,0.14); max-width: 620px">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search trade, skill or worker</label>
+<span style="flex: 1 1 240px; display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 52px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F685D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="text" placeholder="Search trade, skill or worker" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px"></span>
+<button type="submit" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 800">Search</button>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: 700; font-size: 13px">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+<button style="height: 50px; padding: 0 22px; border: 0; border-radius: 999px; background: #F5A524; color: #1C1913; font-weight: 800; display: flex; align-items: center; gap: 8px">Post a job broadcast <span style="padding: 3px 8px; border-radius: 999px; background: #1C1913; color: #F5A524; font-size: 10px">LIVE</span></button>
+<button style="height: 50px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(28,25,19,0.15); background: rgba(255,255,255,0.6); color: #1C1913; font-weight: 800; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2 M7 12h10"></path></svg>Scan worker badge</button>
+</div>
+<span style="font-size: 13px; font-weight: 700; color: #4A443A">Avg. 6 min match · 20% transparent platform fee · 100% UPI escrow protected</span>
+</div>
+
+<div style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 800">Popular daily-wage rates</span><span style="padding: 6px 12px; border-radius: 999px; background: #1C1913; color: #F5A524; font-size: 11px; font-weight: 800">20% FLAT FEE</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{rates}}" as="r" hint-placeholder-count="4">
+<div style="height: 150px; border-radius: 26px; background: {{r.bg}}; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 24px rgba(90,60,20,0.08)">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: {{r.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 15px">{{r.name}}</span><span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1">{{r.rate}}<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600; color: #4A443A"> /day</span></span></span>
+</div>
+</sc-for>
+</div>
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.75); font-size: 12px; font-weight: 800">Aadhaar KYC + UPI escrow on every booking</span>
+</div>
+</section>
+
+<!-- QUICK TOOLS -->
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+<a href="{{t.href}}" style="text-align: left; text-decoration: none; border-radius: 26px; background: {{t.bg}}; color: {{t.fg}}; padding: 20px; display: flex; align-items: center; gap: 14px">
+<span style="width: 48px; height: 48px; border-radius: 16px; background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: center; flex: 0 0 auto" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px">{{t.title}}</span><span style="font-size: 13px; font-weight: 600; opacity: 0.85">{{t.body}}</span></span>
+</a>
+</sc-for>
+</section>
+
+<!-- POPULAR SERVICES -->
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px">Popular <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">services</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+<button style="height: 56px; padding: 0 20px 0 8px; border-radius: 999px; border: 1px solid #EFE7DA; background: #FFFFFF; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; color: #1C1913">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span>{{s.name}}</button>
+</sc-for>
+</div>
+</section>
+
+<!-- FILTERS + RESULTS -->
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside style="flex: 1 1 280px; max-width: 320px; border-radius: 30px; background: #FFFFFF; border: 1px solid #EFE7DA; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 800">Filters</span><button style="border: 0; background: transparent; color: #7A4E00; font-weight: 700; font-size: 13px">Reset</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Service trade
+<select style="height: 48px; border-radius: 14px; border: 1px solid #E5DCCB; background: #FBF8F2; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600"><option>All services &amp; trades</option><option>Mason (राजमिस्त्री)</option><option>Painter (पेंटर)</option><option>Plumber (प्लंबर)</option><option>Electrician (इलेक्ट्रीशियन)</option><option>Carpenter (बढ़ई)</option><option>Helper / Cleaner (हेल्पर)</option><option>Tile worker (टाइल मिस्त्री)</option><option>Welder (वेल्डर)</option><option>Loader / Mover (लोडर)</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700"><span style="display: flex; justify-content: space-between">Location / region <span style="color: #1D6B36">● Live GPS</span></span>
+<input type="text" value="Ludhiana" style="height: 48px; border-radius: 14px; border: 1px solid #E5DCCB; background: #FBF8F2; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600"></label>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: #E3F4E8">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 800">Strict 10 km radar</span><span style="font-size: 12px; font-weight: 600; color: #2D4A36">Only workers within 10 km of you</span></span>
+<button role="switch" aria-checked="true" aria-label="Strict 10 km radar" style="width: 52px; height: 30px; border: 0; border-radius: 999px; background: #2E9E57; padding: 3px; display: flex; justify-content: flex-end"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700"><span style="display: flex; justify-content: space-between">Minimum rating <span style="padding: 2px 8px; border-radius: 999px; background: #FFF0BF">★ 1.0+</span></span>
+<input type="range" min="1" max="5" step="0.5" value="1" style="accent-color: #E8930C"></label>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Daily rate (₹)
+<div style="display: flex; gap: 8px"><label style="flex: 1"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Minimum daily rate</span><input type="text" placeholder="Min ₹" style="width: 100%; height: 46px; border-radius: 14px; border: 1px solid #E5DCCB; background: #FBF8F2; padding: 0 12px; font: inherit"></label><label style="flex: 1"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Maximum daily rate</span><input type="text" placeholder="Max ₹" style="width: 100%; height: 46px; border-radius: 14px; border: 1px solid #E5DCCB; background: #FBF8F2; padding: 0 12px; font: inherit"></label></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button style="height: 50px; border: 0; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 800">Top-5 AI shortlist</button>
+<a href="post-a-job.html" style="height: 50px; border-radius: 999px; background: #F5A524; color: #1C1913; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none">Broadcast new job</a>
+<a href="scan-badge-and-chat.html" style="height: 50px; border-radius: 999px; border: 1px solid #E5DCCB; background: #FFFFFF; color: #1C1913; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none">Scan worker badge</a>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EFE7DA">
+<span style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 15px">Showing [n] available workers</span><span style="font-size: 12px; font-weight: 600; color: #6F685D">Filtered within your 10 km GPS radius</span></span>
+<div role="tablist" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F4EEE3">
+<button role="tab" aria-selected="true" style="height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 700; font-size: 13px">Grid</button>
+<a href="map-and-radar.html" role="tab" style="height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #1C1913; text-decoration: none; display: flex; align-items: center">Map</a>
+<a href="map-and-radar.html" role="tab" style="height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #1C1913; text-decoration: none; display: flex; align-items: center">10 km radar</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{workers}}" as="w" hint-placeholder-count="3">
+<article style="border-radius: 30px; background: #FFFFFF; border: 1px solid #EFE7DA; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(90,60,20,0.05)">
+<div style="display: flex; gap: 12px; align-items: center">
+<span style="position: relative; width: 60px; height: 60px; border-radius: 20px; background: {{w.bg}}; color: {{w.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg><span style="position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: #2E9E57; border: 3px solid #FFFFFF"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 800">[Worker name]</span><span style="font-size: 12px; font-weight: 700; color: #1D6B36">● Online &amp; ready · ✓ KYC &amp; face ID verified</span><span style="font-size: 12px; font-weight: 600; color: #4A443A">★ [rating] · [n] jobs · [n] yrs · {{w.area}} · {{w.dist}}</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 6px 10px; border-radius: 999px; background: {{w.bg}}; color: {{w.fg}}; font-size: 12px; font-weight: 800">{{w.trade}}</span><span style="padding: 6px 10px; border-radius: 999px; background: #F4EEE3; font-size: 12px; font-weight: 700">{{w.sub}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; border-radius: 20px; background: #FBF8F2">
+<span style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.6px; color: #6F685D">DAILY RATE</span><span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1">{{w.rate}}<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: #6F685D; font-weight: 600"> /day</span></span></span>
+<span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end"><span style="padding: 6px 10px; border-radius: 999px; background: #E3F4E8; color: #1D6B36; font-size: 11px; font-weight: 800">100% escrow safe</span><span style="padding: 6px 10px; border-radius: 999px; background: #F4EEE3; font-size: 11px; font-weight: 800">Zero middlemen</span></span>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-label="Chat with worker" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #E5DCCB; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1C1913"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></button>
+<button aria-label="Call worker" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #E5DCCB; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1C1913"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></button>
+<a href="my-bookings.html" style="flex: 1; height: 48px; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">Book now →</a>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+<footer style="border-top:1px solid #EFE7DA;background:#FBF8F2">
+<div style="max-width:1320px;margin:0 auto;padding:28px 24px 96px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:13px;color:#4A443A">
+<span>© 2026 Kaamzo Technologies India. All rights reserved.</span>
+<nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:18px"><a href="https://claude.ai/artifact/Hcx65opvAB4AdtivKBweNT">Investor pitch</a><a href="https://kaamzo-terms.vercel.app/">Terms of service</a><a href="mailto:support@kaamzo.in">support@kaamzo.in</a><a href="tel:+919592221100">Helpline +91 95922 21100</a></nav>
+</div></footer>
+<a href="support.html" style="position:sticky;bottom:20px;margin:-76px 0 20px 20px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;background:#1C1913;color:#FBF8F2;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 12px 28px rgba(28,25,19,0.3);z-index:20"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"></path></svg>Help &amp; Support</a>
+<nav class="mbar" aria-label="Customer mobile navigation" style="position:sticky;bottom:0;z-index:21;background:#1C1913;padding:4px 8px 10px;border-radius:24px 24px 0 0"><div style="display:flex"><a href="index.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span><span style="color:#CFC6B8">Workers</span></a><a href="map-and-radar.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z M8 2v16 M16 6v16"></path></svg></span><span style="color:#CFC6B8">10km Map</span></a><a href="post-a-job.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#1C1913;text-decoration:none;font-size:10px;font-weight:800"><span style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F5A524;margin-top:-14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></span><span style="color:#CFC6B8">Post Job</span></a><a href="my-bookings.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4"></path></svg></span><span style="color:#CFC6B8">Bookings</span></a><a href="support.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"></path></svg></span><span style="color:#CFC6B8">Support</span></a><a href="scan-badge-and-chat.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M20 14v7h-3"></path></svg></span><span style="color:#CFC6B8">Scan QR</span></a></div></nav>
+</div>
+</template>
+<script>
+/* Kaamzo page runtime: renders the {{ }} templates used by the design files.
+   Tiny, dependency-free. Replace with your real framework (React/Next/Vue) when porting. */
+(function () {
+  window.DCLogic = class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState() {} forceUpdate() {}
+  };
+  var FULL = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g, HAS = /\{\{/;
+  var EV = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown' };
+  var BOOL = { disabled: 1, checked: 1, selected: 1, readonly: 1, required: 1, open: 1 };
+  function lit(p) {
+    if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return Number(p); return undefined;
+  }
+  function get(scope, p) {
+    p = p.trim(); var l = lit(p); if (l !== undefined || p === 'null') return l;
+    var parts = p.split('.'), cur = scope;
+    for (var i = 0; i < parts.length; i++) { if (cur == null) return undefined; cur = cur[parts[i]]; }
+    return cur;
+  }
+  function interp(str, scope) { return str.replace(ANY, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); }); }
+  var REFS, VALS;
+  function build(node, scope, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.appendChild(document.createTextNode(HAS.test(c.data) ? interp(c.data, scope) : c.data)); continue; }
+      if (c.nodeType !== 1) continue;
+      var tag = c.localName;
+      if (tag === 'sc-for') {
+        var lm = (c.getAttribute('list') || '').match(FULL), lst = (lm && get(scope, lm[1])) || [], as = c.getAttribute('as') || 'item';
+        for (var i = 0; i < lst.length; i++) { var s = Object.create(scope); s[as] = lst[i]; s.$index = i; build(c, s, out); }
+        continue;
+      }
+      if (tag === 'sc-if') { var m = (c.getAttribute('value') || '').match(FULL); if (m && get(scope, m[1])) build(c, scope, out); continue; }
+      var el = c.cloneNode(false), attrs = Array.prototype.slice.call(el.attributes);
+      for (var k = 0; k < attrs.length; k++) {
+        var n = attrs[k].name, v = attrs[k].value;
+        if (n.indexOf('hint-') === 0) { el.removeAttribute(n); continue; }
+        var fm = v.match(FULL);
+        if (fm) {
+          var val = get(scope, fm[1]);
+          if (n === 'ref') { el.removeAttribute(n); if (typeof val === 'function') REFS.push([val, el]); continue; }
+          if (EV[n]) {
+            el.removeAttribute(n);
+            if (typeof val === 'function') {
+              var evn = EV[n];
+              if (n === 'onchange' && (el.type === 'checkbox' || el.type === 'radio' || el.localName === 'select')) evn = 'change';
+              el.addEventListener(evn, val);
+            }
+            continue;
+          }
+          if (BOOL[n]) { if (val && val !== 'false') { el.setAttribute(n, ''); if (n === 'checked') VALS.push([el, true, 'checked']); } else el.removeAttribute(n); continue; }
+          if (val == null || val === false || typeof val === 'function') { el.removeAttribute(n); continue; }
+          el.setAttribute(n, String(val)); if (n === 'value') VALS.push([el, String(val), 'value']);
+          continue;
+        }
+        if (EV[n]) { el.removeAttribute(n); continue; }
+        if (HAS.test(v)) el.setAttribute(n, interp(v, scope));
+      }
+      build(c, scope, el);
+      out.appendChild(el);
+    }
+  }
+  function pathOf(n, root) { var p = []; while (n && n !== root) { p.unshift(Array.prototype.indexOf.call(n.parentNode.childNodes, n)); n = n.parentNode; } return p; }
+  function nodeAt(p, root) { var n = root; for (var i = 0; i < p.length && n; i++) n = n.childNodes[p[i]]; return n; }
+  window.Kaamzo = {
+    mount: function (Comp, props, tpl, root) {
+      var inst = new Comp(props || {}); if (!inst.state) inst.state = {};
+      function render() {
+        var act = document.activeElement, apath = act && root.contains(act) ? pathOf(act, root) : null, sel = null;
+        var valLen = (act && typeof act.value === 'string') ? act.value.length : 0;
+        try { if (act && act.selectionStart != null) sel = [act.selectionStart, act.selectionEnd]; } catch (e) {}
+        if (!sel && apath) sel = [valLen, valLen];
+        REFS = []; VALS = [];
+        var frag = document.createDocumentFragment();
+        build(tpl.content, inst.renderVals(), frag);
+        root.replaceChildren(frag);
+        VALS.forEach(function (v) { v[0][v[2]] = v[1]; });
+        REFS.forEach(function (r) { r[0](r[1]); });
+        if (apath) { var nd = nodeAt(apath, root); if (nd && nd.focus) { nd.focus(); try { if (sel && sel[0] != null) nd.setSelectionRange(sel[0], sel[1]); } catch (e) { var cv = nd.value; nd.value = ''; nd.value = cv; } } }
+      }
+      inst.setState = function (o, cb) {
+        var prev = Object.assign({}, inst.state);
+        Object.assign(inst.state, typeof o === 'function' ? o(inst.state, inst.props) : o);
+        render(); if (inst.componentDidUpdate) inst.componentDidUpdate(inst.props, prev); if (cb) cb();
+      };
+      inst.forceUpdate = render;
+      render(); if (inst.componentDidMount) inst.componentDidMount();
+      return inst;
+    }
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { liveWorkers: [] };
+  }
+  async componentDidMount() {
+    try {
+      var res = await KaamzoApp.api('/api/workers');
+      if (res && res.workers) this.setState({ liveWorkers: res.workers });
+    } catch (e) {}
+  }
+  renderVals() {
+    var I = {
+      bolt: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+      wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+      brush: 'M18 2l4 4-10 10H8v-4L18 2z M8 16l-5 5',
+      hammer: 'M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9 M17.64 15 22 10.64',
+      brick: 'M3 4h18v16H3z M3 9h18 M3 15h18 M9 4v5 M15 9v6 M9 15v5',
+      sparkle: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2',
+      pin: 'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+      users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8',
+      book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z M4 19.5V21h16',
+      alert: 'M12 9v4 M12 17h.01 M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'
+    };
+    var on = { bg: '#1C1913', fg: '#FBF8F2', border: '#1C1913' };
+    var off = { bg: 'rgba(255,255,255,0.75)', fg: '#1C1913', border: 'rgba(28,25,19,0.08)' };
+    return {
+      noSubmit: function (e) { e.preventDefault(); },
+      chips: [Object.assign({ label: 'All pros' }, on)].concat(['Electrician', 'Plumber', 'Carpenter', 'Painter', 'Mason'].map(function (l) { return Object.assign({ label: l }, off); })),
+      rates: [
+        { name: 'Electrician', rate: '₹850', icon: I.bolt, bg: '#FFF0BF', fg: '#6B4600' },
+        { name: 'Plumber', rate: '₹800', icon: I.wrench, bg: '#DCEBFF', fg: '#123A6B' },
+        { name: 'Carpenter', rate: '₹850', icon: I.hammer, bg: '#F6E2D2', fg: '#6B3612' },
+        { name: 'Mason', rate: '₹900', icon: I.brick, bg: '#EDE6DA', fg: '#4A3A24' }
+      ],
+      tools: [
+        { href: 'live-eta-attendance.html', title: 'Live ETA & OTP', body: 'Track arrival, share start code', icon: I.pin, bg: '#DDF2EC', fg: '#11524A' },
+        { href: 'crew-and-rebook.html', title: 'Crew & rebook', body: 'Hire a team or a past worker', icon: I.users, bg: '#1C1913', fg: '#FBF8F2' },
+        { href: 'scan-badge-and-chat.html', title: 'Check worker ID', body: 'Scan their badge at your door', icon: I.book, bg: '#FFF0BF', fg: '#6B4600' },
+        { href: 'sos-check-in.html', title: 'SOS check-in', body: 'Safety check during a job', icon: I.alert, bg: '#FFE1E1', fg: '#8A1C1C' }
+      ],
+      services: [
+        { name: 'Mason', icon: I.brick, bg: '#EDE6DA', fg: '#4A3A24' },
+        { name: 'Painter', icon: I.brush, bg: '#FBE0EE', fg: '#6B1A45' },
+        { name: 'Plumber', icon: I.wrench, bg: '#DCEBFF', fg: '#123A6B' },
+        { name: 'Electrician', icon: I.bolt, bg: '#FFF0BF', fg: '#6B4600' },
+        { name: 'Carpenter', icon: I.hammer, bg: '#F6E2D2', fg: '#6B3612' },
+        { name: 'Cleaner', icon: I.sparkle, bg: '#DDF2EC', fg: '#11524A' }
+      ],
+      workers: (this.state.liveWorkers || []).map(function (w) {
+        var palette = { Electrician: ['#FFF0BF','#6B4600'], Plumber: ['#DCEBFF','#123A6B'], Carpenter: ['#F6E2D2','#6B3612'], Painter: ['#FBE0EE','#6B1A45'], Mason: ['#EDE6DA','#4A3A24'] }[w.trade] || ['#FFF0BF','#6B4600'];
+        return { trade: w.name ? (w.name + ' · ' + w.trade) : w.trade, sub: w.sub || ((w.exp || 1) + ' yrs exp · ★ ' + (w.rating || 4.9)), rate: '₹' + (w.wage || 850), area: w.area || 'Ludhiana', dist: w.kycStatus === 'verified' ? 'KYC ✓' : 'Pending', bg: palette[0], fg: palette[1] };
+      })
+    };
+  }
+}
+Kaamzo.mount(Component, {}, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

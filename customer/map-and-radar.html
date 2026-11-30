@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer – Map & radar · Kaamzo</title>
+<!-- Kaamzo redesign · Map & 10 km radar -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+Devanagari:wght@500;600&amp;display=swap">
+<style>body{margin:0;background:#FBF8F2}*{box-sizing:border-box}button{font:inherit;cursor:pointer}a{color:#7A4E00}input::placeholder{color:#6F685D}.mbar{display:none !important}@media (max-width:760px){.mbar{display:block !important}}</style>
+<script src="../assets/kaamzo-config.js"></script>
+<script src="../assets/kaamzo-app.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function(){ if(window.KaamzoApp) KaamzoApp.requireAuth("customer"); });</script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1C1913; background: #FBF8F2; min-height: 100vh">
+
+<div style="background:#1C1913;color:#FBF8F2">
+<div style="max-width:1320px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:12px;font-weight:700;color:#CFC6B8">kaamzo <span style="padding:2px 6px;border-radius:6px;border:1px solid #F5A524;color:#F5A524;font-size:10px">INDIA</span> · Work. Connect. Earn.</span>
+<div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+
+<button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;background:#F5A524;color:#1C1913;border-color:#F5A524"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>Install app</button>
+<button aria-label="Change city, current Ludhiana" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>Ludhiana<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button aria-label="Calibrate live GPS" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3"></path></svg>GPS ±96 m</button>
+<button aria-label="Language" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20"></path></svg>EN · हिं · ਪੰ<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button aria-label="Toggle dark mode" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button>
+<button aria-label="Audio reader: tap any text to hear it" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14"></path></svg>Audio</button>
+<button aria-label="Settings" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+</div></div></div>
+<!-- APP HEADER -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(251,248,242,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #EFE7DA">
+<div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<a href="../index.html" style="text-decoration: none; color: #1C1913; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">kaamzo<span style="color: #E8930C">.</span></a>
+<nav aria-label="Customer" style="display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EFE7DA">
+<a href="index.html" aria-current="page" style="padding: 10px 16px; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-size: 14px; font-weight: 700; text-decoration: none">Find workers</a>
+<a href="my-bookings.html" style="padding: 10px 16px; border-radius: 999px; color: #3D3830; font-size: 14px; font-weight: 700; text-decoration: none">My bookings</a>
+<a href="support.html" style="padding: 10px 16px; border-radius: 999px; color: #3D3830; font-size: 14px; font-weight: 700; text-decoration: none">Support</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button style="height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #F5A524; color: #1C1913; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Post a job <span style="padding: 3px 8px; border-radius: 999px; background: #1C1913; color: #F5A524; font-size: 10px; font-weight: 800">LIVE</span></button>
+<button style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #E8D3A8; background: #FFF7E3; color: #7A4E00; font-weight: 700; font-size: 13px">Verify Gmail</button>
+<span style="display: flex; align-items: center; gap: 10px; padding-left: 6px">
+<span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 14px; font-weight: 800">[Name]</span><span style="font-size: 11px; font-weight: 700; color: #6F685D">Customer · Ludhiana</span></span>
+<span style="width: 42px; height: 42px; border-radius: 50%; background: #1C1913; color: #F5A524; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">N</span>
+</span>
+<button aria-label="Sign out" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #EFE7DA; background: #FFFFFF; color: #3D3830; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"></path></svg></button>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; display: flex; flex-direction: column; gap: 24px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;letter-spacing:1px;color:#7A4E00">10 KM LIVE MAP</span><h1 style="margin:0;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-1.6px;font-weight:800">Workers <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">around you.</span></h1><p style="margin:0;font-size:16px;color:#4A443A;max-width:720px;line-height:1.5">See every verified worker within your 10 km radius on a map or on the live radar.</p></div>
+<div role="tablist" style="align-self:flex-start;display:flex;gap:4px;padding:5px;border-radius:999px;background:#FFFFFF;border:1px solid #EFE7DA"><a href="index.html" role="tab" style="padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#3D3830;text-decoration:none">Grid view</a><button role="tab" aria-selected="true" style="height:42px;padding:0 16px;border:0;border-radius:999px;background:#1C1913;color:#FBF8F2;font-weight:700">Google Maps view</button><button role="tab" style="height:42px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:700">10 km GPS radar</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<section style="flex:999 1 560px;min-width:0;position:relative;height:520px;border-radius:32px;overflow:hidden;background:#E9F0DA">
+<svg aria-hidden="true" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#FFFFFF" stroke-width="18" fill="none"><path d="M-10 150 H820"></path><path d="M300 -10 V530"></path><path d="M-10 400 C 220 360, 540 440, 820 380"></path><path d="M620 -10 C 580 200, 660 300, 600 530"></path></g><g fill="#D6E4BD"><rect x="340" y="190" width="200" height="120" rx="14"></rect><rect x="40" y="200" width="200" height="110" rx="14"></rect></g><circle cx="400" cy="260" r="230" fill="#F5A524" opacity="0.08" stroke="#F5A524" stroke-width="3" stroke-dasharray="10 10"></circle></svg>
+<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#2F6FD6;border:5px solid #FFFFFF;box-shadow:0 0 0 10px rgba(47,111,214,0.2)"></span>
+<span style="position:absolute;left:46%;top:30%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:#FFFFFF;box-shadow:0 8px 18px rgba(0,0,0,0.12);font-size:12px;font-weight:800;white-space:nowrap"><span style="width:22px;height:22px;border-radius:50%;background:#EDE6DA;border:2px solid #1C1913"></span>Mason · 2 km</span><span style="position:absolute;left:68%;top:60%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:#FFFFFF;box-shadow:0 8px 18px rgba(0,0,0,0.12);font-size:12px;font-weight:800;white-space:nowrap"><span style="width:22px;height:22px;border-radius:50%;background:#DCEBFF;border:2px solid #1C1913"></span>Plumber · 3.4 km</span><span style="position:absolute;left:30%;top:66%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:#FFFFFF;box-shadow:0 8px 18px rgba(0,0,0,0.12);font-size:12px;font-weight:800;white-space:nowrap"><span style="width:22px;height:22px;border-radius:50%;background:#FFF0BF;border:2px solid #1C1913"></span>Electrician · 4.1 km</span><span style="position:absolute;left:58%;top:22%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:#FFFFFF;box-shadow:0 8px 18px rgba(0,0,0,0.12);font-size:12px;font-weight:800;white-space:nowrap"><span style="width:22px;height:22px;border-radius:50%;background:#FBE0EE;border:2px solid #1C1913"></span>Painter · 5.5 km</span><span style="position:absolute;left:76%;top:40%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:#FFFFFF;box-shadow:0 8px 18px rgba(0,0,0,0.12);font-size:12px;font-weight:800;white-space:nowrap"><span style="width:22px;height:22px;border-radius:50%;background:#F6E2D2;border:2px solid #1C1913"></span>Carpenter · 6.2 km</span>
+<span style="position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:999px;background:#1C1913;color:#FBF8F2;font-size:13px;font-weight:800">You · Model Town · 10 km radius</span>
+</section>
+<aside style="flex:1 1 320px;min-width:0;border-radius:32px;background:#1C1913;color:#FBF8F2;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center">
+<span style="align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:0.8px;color:#F3C969">LIVE GPS RADAR</span>
+<svg role="img" aria-label="Radar with 5 workers inside 10 km" width="300" height="300" viewBox="0 0 300 300"><g fill="none" stroke="#3A342C" stroke-width="2"><circle cx="150" cy="150" r="140"></circle><circle cx="150" cy="150" r="95"></circle><circle cx="150" cy="150" r="50"></circle><path d="M10 150 H290 M150 10 V290"></path></g><g><animateTransform attributeName="transform" type="rotate" values="0 150 150; 360 150 150" dur="4s" repeatCount="indefinite"></animateTransform><path d="M150 150 L150 10 A140 140 0 0 1 249 51 Z" fill="#F5A524" opacity="0.18"></path></g><circle cx="185.1033024756149" cy="169.17702154416813" r="7" fill="#F5A524"></circle><circle cx="102.91991061957233" cy="214.6797123055672" r="7" fill="#F5A524"></circle><circle cx="86.76936588134039" cy="59.989517782914874" r="7" fill="#F5A524"></circle><circle cx="183.26246017074965" cy="100.06395346656592" r="7" fill="#F5A524"></circle><circle cx="194.93236155510752" cy="265.5728466599361" r="7" fill="#F5A524"></circle><circle cx="150" cy="150" r="9" fill="#5BD68A"></circle></svg>
+<span style="font-size:13px;color:#CFC6B8;text-align:center">5 verified workers online within 10 km · nearest 2 km</span>
+<a href="index.html" style="height:50px;padding:0 22px;border-radius:999px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;background:#F5A524;color:#1C1913;width:100%">Top-5 AI shortlist</a>
+</aside></div>
+</main>
+<footer style="border-top:1px solid #EFE7DA;background:#FBF8F2">
+<div style="max-width:1320px;margin:0 auto;padding:28px 24px 96px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:13px;color:#4A443A">
+<span>© 2026 Kaamzo Technologies India. All rights reserved.</span>
+<nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:18px"><a href="https://claude.ai/artifact/Hcx65opvAB4AdtivKBweNT">Investor pitch</a><a href="https://kaamzo-terms.vercel.app/">Terms of service</a><a href="mailto:support@kaamzo.in">support@kaamzo.in</a><a href="tel:+919592221100">Helpline +91 95922 21100</a></nav>
+</div></footer>
+<a href="support.html" style="position:sticky;bottom:20px;margin:-76px 0 20px 20px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;background:#1C1913;color:#FBF8F2;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 12px 28px rgba(28,25,19,0.3);z-index:20"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"></path></svg>Help &amp; Support</a>
+<nav class="mbar" aria-label="Customer mobile navigation" style="position:sticky;bottom:0;z-index:21;background:#1C1913;padding:4px 8px 10px;border-radius:24px 24px 0 0"><div style="display:flex"><a href="index.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span><span style="color:#CFC6B8">Workers</span></a><a href="map-and-radar.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z M8 2v16 M16 6v16"></path></svg></span><span style="color:#CFC6B8">10km Map</span></a><a href="post-a-job.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#1C1913;text-decoration:none;font-size:10px;font-weight:800"><span style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F5A524;margin-top:-14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></span><span style="color:#CFC6B8">Post Job</span></a><a href="my-bookings.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4"></path></svg></span><span style="color:#CFC6B8">Bookings</span></a><a href="support.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"></path></svg></span><span style="color:#CFC6B8">Support</span></a><a href="scan-badge-and-chat.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:#CFC6B8;text-decoration:none;font-size:10px;font-weight:800"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:0px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M20 14v7h-3"></path></svg></span><span style="color:#CFC6B8">Scan QR</span></a></div></nav>
+</div>
+</template>
+<script>
+/* Kaamzo page runtime: renders the {{ }} templates used by the design files.
+   Tiny, dependency-free. Replace with your real framework (React/Next/Vue) when porting. */
+(function () {
+  window.DCLogic = class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState() {} forceUpdate() {}
+  };
+  var FULL = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g, HAS = /\{\{/;
+  var EV = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown' };
+  var BOOL = { disabled: 1, checked: 1, selected: 1, readonly: 1, required: 1, open: 1 };
+  function lit(p) {
+    if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return Number(p); return undefined;
+  }
+  function get(scope, p) {
+    p = p.trim(); var l = lit(p); if (l !== undefined || p === 'null') return l;
+    var parts = p.split('.'), cur = scope;
+    for (var i = 0; i < parts.length; i++) { if (cur == null) return undefined; cur = cur[parts[i]]; }
+    return cur;
+  }
+  function interp(str, scope) { return str.replace(ANY, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); }); }
+  var REFS, VALS;
+  function build(node, scope, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.appendChild(document.createTextNode(HAS.test(c.data) ? interp(c.data, scope) : c.data)); continue; }
+      if (c.nodeType !== 1) continue;
+      var tag = c.localName;
+      if (tag === 'sc-for') {
+        var lm = (c.getAttribute('list') || '').match(FULL), lst = (lm && get(scope, lm[1])) || [], as = c.getAttribute('as') || 'item';
+        for (var i = 0; i < lst.length; i++) { var s = Object.create(scope); s[as] = lst[i]; s.$index = i; build(c, s, out); }
+        continue;
+      }
+      if (tag === 'sc-if') { var m = (c.getAttribute('value') || '').match(FULL); if (m && get(scope, m[1])) build(c, scope, out); continue; }
+      var el = c.cloneNode(false), attrs = Array.prototype.slice.call(el.attributes);
+      for (var k = 0; k < attrs.length; k++) {
+        var n = attrs[k].name, v = attrs[k].value;
+        if (n.indexOf('hint-') === 0) { el.removeAttribute(n); continue; }
+        var fm = v.match(FULL);
+        if (fm) {
+          var val = get(scope, fm[1]);
+          if (n === 'ref') { el.removeAttribute(n); if (typeof val === 'function') REFS.push([val, el]); continue; }
+          if (EV[n]) {
+            el.removeAttribute(n);
+            if (typeof val === 'function') {
+              var evn = EV[n];
+              if (n === 'onchange' && (el.type === 'checkbox' || el.type === 'radio' || el.localName === 'select')) evn = 'change';
+              el.addEventListener(evn, val);
+            }
+            continue;
+          }
+          if (BOOL[n]) { if (val && val !== 'false') { el.setAttribute(n, ''); if (n === 'checked') VALS.push([el, true, 'checked']); } else el.removeAttribute(n); continue; }
+          if (val == null || val === false || typeof val === 'function') { el.removeAttribute(n); continue; }
+          el.setAttribute(n, String(val)); if (n === 'value') VALS.push([el, String(val), 'value']);
+          continue;
+        }
+        if (EV[n]) { el.removeAttribute(n); continue; }
+        if (HAS.test(v)) el.setAttribute(n, interp(v, scope));
+      }
+      build(c, scope, el);
+      out.appendChild(el);
+    }
+  }
+  function pathOf(n, root) { var p = []; while (n && n !== root) { p.unshift(Array.prototype.indexOf.call(n.parentNode.childNodes, n)); n = n.parentNode; } return p; }
+  function nodeAt(p, root) { var n = root; for (var i = 0; i < p.length && n; i++) n = n.childNodes[p[i]]; return n; }
+  window.Kaamzo = {
+    mount: function (Comp, props, tpl, root) {
+      var inst = new Comp(props || {}); if (!inst.state) inst.state = {};
+      function render() {
+        var act = document.activeElement, apath = act && root.contains(act) ? pathOf(act, root) : null, sel = null;
+        var valLen = (act && typeof act.value === 'string') ? act.value.length : 0;
+        try { if (act && act.selectionStart != null) sel = [act.selectionStart, act.selectionEnd]; } catch (e) {}
+        if (!sel && apath) sel = [valLen, valLen];
+        REFS = []; VALS = [];
+        var frag = document.createDocumentFragment();
+        build(tpl.content, inst.renderVals(), frag);
+        root.replaceChildren(frag);
+        VALS.forEach(function (v) { v[0][v[2]] = v[1]; });
+        REFS.forEach(function (r) { r[0](r[1]); });
+        if (apath) { var nd = nodeAt(apath, root); if (nd && nd.focus) { nd.focus(); try { if (sel && sel[0] != null) nd.setSelectionRange(sel[0], sel[1]); } catch (e) { var cv = nd.value; nd.value = ''; nd.value = cv; } } }
+      }
+      inst.setState = function (o, cb) {
+        var prev = Object.assign({}, inst.state);
+        Object.assign(inst.state, typeof o === 'function' ? o(inst.state, inst.props) : o);
+        render(); if (inst.componentDidUpdate) inst.componentDidUpdate(inst.props, prev); if (cb) cb();
+      };
+      inst.forceUpdate = render;
+      render(); if (inst.componentDidMount) inst.componentDidMount();
+      return inst;
+    }
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() { return { noSubmit: function (e) { e.preventDefault(); } }; }
+}
+Kaamzo.mount(Component, {}, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Customer Admin · Kaamzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<script src="../assets/kaamzo-config.js"></script>
+<script src="../assets/kaamzo-app.js"></script>
+<style>
+  body { margin: 0; background: #FBF8F2; color: #1C1913; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  button { font: inherit; cursor: pointer; }
+  input, select { font: inherit; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .card { background: #FFFFFF; border: 1px solid #EFE7DA; border-radius: 26px; padding: 22px; box-shadow: 0 12px 30px rgba(90,60,20,0.05); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 12px 10px; border-bottom: 2px solid #EFE7DA; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: #6F685D; }
+  td { padding: 14px 10px; border-bottom: 1px solid #F4EEE3; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  const root = document.getElementById('root');
+  let state = {
+    loading: true,
+    user: null,
+    tab: 'customers',
+    q: '',
+    stats: {},
+    customers: [],
+    bookings: [],
+    tickets: [],
+    authErr: ''
+  };
+
+  async function loadDashboard() {
+    try {
+      const [stats, custRes, bookRes, tickRes] = await Promise.all([
+        KaamzoApp.api('/api/admin/customer/stats'),
+        KaamzoApp.api('/api/admin/customer/users' + (state.q ? '?q=' + encodeURIComponent(state.q) : '')),
+        KaamzoApp.api('/api/admin/customer/bookings'),
+        KaamzoApp.api('/api/admin/customer/tickets')
+      ]);
+      state.stats = stats;
+      state.customers = custRes.customers || [];
+      state.bookings = bookRes.bookings || [];
+      state.tickets = tickRes.tickets || [];
+    } catch (err) {
+      state.authErr = err.message;
+    }
+    state.loading = false;
+    render();
+  }
+
+  async function init() {
+    const token = KaamzoApp.getToken();
+    if (token) {
+      try {
+        const me = await KaamzoApp.api('/api/auth/me');
+        if (me.user && me.user.role === 'admin') {
+          state.user = me.user;
+          await loadDashboard();
+          return;
+        }
+      } catch {}
+    }
+    state.loading = false;
+    render();
+  }
+
+  function renderLogin() {
+    root.innerHTML = `
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#C7DCEC 0%,#F6E2CF 55%,#F7C79C 100%)">
+        <div class="card" style="width:100%;max-width:440px;padding:32px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-weight:800;font-size:22px">kaamzo<span style="color:#E8930C">.</span></span>
+            <span class="pill" style="background:#1C1913;color:#F5A524">CUSTOMER ADMIN</span>
+          </div>
+          <h1 style="margin:0;font-size:30px;letter-spacing:-0.8px">Customer <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">Admin</span> Portal</h1>
+          <p style="margin:0;font-size:14px;color:#4A443A">Restricted to Kaamzo customer operations admins. Sign in with your admin Google account or credentials.</p>
+          ${state.authErr ? `<div style="padding:10px 14px;border-radius:14px;background:#FFE1E1;color:#991B1B;font-size:13px;font-weight:700">${state.authErr}</div>` : ''}
+          <button id="btnGoogle" style="height:48px;border-radius:999px;border:1px solid #E5DCCB;background:#FFFFFF;font-weight:800;font-size:14px">Continue with Admin Google</button>
+          <div style="display:flex;align-items:center;gap:10px;color:#857D70;font-size:12px;font-weight:700"><span style="flex:1;height:1px;background:#EFE7DA"></span>OR<span style="flex:1;height:1px;background:#EFE7DA"></span></div>
+          <form id="loginForm" style="display:flex;flex-direction:column;gap:12px">
+            <input id="admId" type="text" placeholder="Admin email or username (admin)" required style="height:48px;padding:0 14px;border-radius:14px;border:2px solid #E9DFCC;background:#FBF8F2">
+            <input id="admPw" type="password" placeholder="Password" required style="height:48px;padding:0 14px;border-radius:14px;border:2px solid #E9DFCC;background:#FBF8F2">
+            <button type="submit" style="height:48px;border-radius:999px;border:0;background:#1C1913;color:#FBF8F2;font-weight:800;font-size:14px">Sign in to Customer Admin</button>
+          </form>
+          <a href="../index.html" style="text-align:center;font-size:13px;font-weight:700;color:#7A4E00;text-decoration:none">← Back to Customer Home</a>
+        </div>
+      </div>`;
+
+    document.getElementById('btnGoogle').onclick = async () => {
+      try {
+        state.authErr = '';
+        const res = await KaamzoApp.signInWithGoogle('customer');
+        if (res.user.role !== 'admin') {
+          state.authErr = 'This Google account is not an Admin. Add it to ADMIN_EMAILS in backend .env.';
+          render();
+          return;
+        }
+        state.user = res.user;
+        await loadDashboard();
+      } catch (err) {
+        state.authErr = err.message;
+        render();
+      }
+    };
+
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        state.authErr = '';
+        const res = await KaamzoApp.api('/api/auth/login', {
+          method: 'POST',
+          body: { identifier: document.getElementById('admId').value, password: document.getElementById('admPw').value }
+        });
+        if (res.user.role !== 'admin') {
+          state.authErr = 'Admin privileges required.';
+          render();
+          return;
+        }
+        KaamzoApp.setSession(res.token, res.user);
+        state.user = res.user;
+        await loadDashboard();
+      } catch (err) {
+        state.authErr = err.message;
+        render();
+      }
+    };
+  }
+
+  function render() {
+    if (state.loading) {
+      root.innerHTML = '<div style="padding:60px;text-align:center;font-weight:700">Loading Customer Admin...</div>';
+      return;
+    }
+    if (!state.user) {
+      renderLogin();
+      return;
+    }
+
+    const s = state.stats || {};
+    root.innerHTML = `
+      <div style="background:#1C1913;color:#FBF8F2;padding:10px 24px">
+        <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <span style="font-size:13px;font-weight:800">kaamzo<span style="color:#F5A524">.</span> <span class="pill" style="background:#F5A524;color:#1C1913;margin-left:8px">CUSTOMER ADMIN</span></span>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:12px;color:#CFC6B8">${state.user.email}</span>
+            <a href="../index.html" style="color:#F5A524;font-size:12px;font-weight:700;text-decoration:none">View Customer Site</a>
+            <button id="btnSignOut" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #3A342C;background:transparent;color:#FBF8F2;font-size:12px;font-weight:700">Sign out</button>
+          </div>
+        </div>
+      </div>
+
+      <main style="max-width:1320px;margin:0 auto;padding:28px 24px 80px;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+          <div>
+            <span style="font-size:12px;font-weight:800;letter-spacing:1px;color:#7A4E00">SEPARATE CUSTOMER OPERATIONS</span>
+            <h1 style="margin:4px 0 0;font-size:36px;letter-spacing:-1px">Customer <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">Directory &amp; Escrow</span></h1>
+          </div>
+          <div style="display:flex;gap:8px">
+            ${['customers', 'bookings', 'tickets'].map(t => `
+              <button data-tab="${t}" style="height:42px;padding:0 18px;border-radius:999px;border:1px solid #EFE7DA;font-weight:800;font-size:13px;background:${state.tab === t ? '#1C1913' : '#FFFFFF'};color:${state.tab === t ? '#FBF8F2' : '#1C1913'}">
+                ${t === 'customers' ? 'Customers (' + state.customers.length + ')' : t === 'bookings' ? 'Bookings (' + state.bookings.length + ')' : 'Support (' + state.tickets.length + ')'}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#6F685D">TOTAL CUSTOMERS</div><div style="font-size:32px;font-weight:800;margin-top:6px">${s.totalCustomers ?? 0}</div><div style="font-size:12px;color:#1D6B36;font-weight:700">${s.activeCustomers ?? 0} active</div></div>
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#6F685D">ACTIVE BOOKINGS</div><div style="font-size:32px;font-weight:800;margin-top:6px">${s.activeBookings ?? 0}</div><div style="font-size:12px;color:#6F685D">${s.totalBookings ?? 0} total jobs</div></div>
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#6F685D">UPI ESCROW HELD</div><div style="font-size:32px;font-weight:800;margin-top:6px">₹${s.totalEscrowHeld ?? 0}</div><div style="font-size:12px;color:#7A4E00;font-weight:700">Protected customer funds</div></div>
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#6F685D">PLATFORM REVENUE (20%)</div><div style="font-size:32px;font-weight:800;margin-top:6px">₹${s.totalRevenue ?? 0}</div><div style="font-size:12px;color:#6F685D">${s.openTickets ?? 0} open tickets</div></div>
+        </div>
+
+        <section class="card">
+          ${state.tab === 'customers' ? renderCustomersTab() : state.tab === 'bookings' ? renderBookingsTab() : renderTicketsTab()}
+        </section>
+      </main>`;
+
+    document.getElementById('btnSignOut').onclick = () => KaamzoApp.signOut('../index.html');
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      b.onclick = () => { state.tab = b.dataset.tab; render(); };
+    });
+    bindTabEvents();
+  }
+
+  function renderCustomersTab() {
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <h2 style="margin:0;font-size:20px;font-weight:800">Registered Customers</h2>
+        <div style="display:flex;gap:8px">
+          <input id="custSearch" type="text" placeholder="Search name, phone, email, area..." value="${state.q}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid #E5DCCB;width:260px">
+          <button id="btnSearch" style="height:40px;padding:0 16px;border-radius:999px;border:0;background:#F5A524;color:#1C1913;font-weight:800;font-size:13px">Search</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Customer</th><th>Phone &amp; Gmail</th><th>Area &amp; Address</th><th>UPI ID</th><th>Bookings / Spent</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            ${state.customers.length ? state.customers.map(c => `
+              <tr>
+                <td><strong>${c.name || '—'}</strong><br><span style="font-size:11px;color:#6F685D">@${c.username || 'google'}</span></td>
+                <td>+91 ${c.phone || '—'}<br><span style="font-size:12px;color:#4A443A">${c.email || '—'}</span></td>
+                <td><strong>${c.area || '—'}</strong><br><span style="font-size:12px;color:#6F685D">${c.address || '—'}</span></td>
+                <td>${c.upi || '—'}</td>
+                <td><strong>${c.bookingsCount || 0}</strong> jobs · ₹${c.totalSpent || 0}</td>
+                <td><span class="pill" style="background:${c.status === 'active' ? '#E3F4E8' : '#FFE1E1'};color:${c.status === 'active' ? '#1D6B36' : '#991B1B'}">${(c.status || 'active').toUpperCase()}</span></td>
+                <td><button class="toggleCust" data-id="${c.id}" data-next="${c.status === 'active' ? 'suspended' : 'active'}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E5DCCB;background:#FFFFFF;font-size:12px;font-weight:800">${c.status === 'active' ? 'Suspend' : 'Activate'}</button></td>
+              </tr>
+            `).join('') : '<tr><td colspan="7" style="text-align:center;color:#6F685D;padding:24px">No customers found.</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderBookingsTab() {
+    return `
+      <h2 style="margin:0 0 16px;font-size:20px;font-weight:800">All Customer Bookings &amp; Escrow</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Job</th><th>Customer</th><th>Worker</th><th>Amount / Escrow</th><th>OTP</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            ${state.bookings.length ? state.bookings.map(b => `
+              <tr>
+                <td><strong>${b.title}</strong><br><span style="font-size:12px;color:#6F685D">${b.trade} · ${b.area}</span></td>
+                <td>${b.customerName || '—'}<br><span style="font-size:12px;color:#6F685D">${b.customerPhone || ''}</span></td>
+                <td>${b.workerName || '<span style="color:#857D70">Unassigned</span>'}</td>
+                <td><strong>₹${b.wage}</strong><br><span style="font-size:11px;color:#7A4E00">Escrow: ${b.escrowStatus}</span></td>
+                <td><strong>${b.otp || '—'}</strong></td>
+                <td><span class="pill" style="background:#FFF0BF;color:#6B4600">${(b.status || '').toUpperCase()}</span></td>
+                <td>
+                  ${b.escrowStatus === 'held' ? `<button class="refundJob" data-id="${b.id}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E5DCCB;background:#FFFFFF;color:#991B1B;font-size:12px;font-weight:800">Refund Escrow</button>` : '—'}
+                </td>
+              </tr>
+            `).join('') : '<tr><td colspan="7" style="text-align:center;color:#6F685D;padding:24px">No bookings yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderTicketsTab() {
+    return `
+      <h2 style="margin:0 0 16px;font-size:20px;font-weight:800">Customer Support Tickets</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${state.tickets.length ? state.tickets.map(t => `
+          <div style="padding:16px;border-radius:18px;background:#FBF8F2;border:1px solid #EFE7DA;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <strong>${t.subject}</strong> <span class="pill" style="background:${t.status === 'open' ? '#FFE1E1' : '#E3F4E8'};color:${t.status === 'open' ? '#991B1B' : '#1D6B36'}">${t.status.toUpperCase()}</span>
+              <div style="font-size:13px;color:#4A443A;margin-top:4px">${t.message}</div>
+              <div style="font-size:11px;color:#6F685D;margin-top:4px">From: ${t.userName} (${t.userEmail})</div>
+            </div>
+            ${t.status === 'open' ? `<button class="resolveTicket" data-id="${t.id}" style="height:36px;padding:0 14px;border-radius:999px;border:0;background:#1C1913;color:#FBF8F2;font-size:12px;font-weight:800">Mark Resolved</button>` : ''}
+          </div>
+        `).join('') : '<p style="color:#6F685D">No customer support tickets yet.</p>'}
+      </div>`;
+  }
+
+  function bindTabEvents() {
+    const searchBtn = document.getElementById('btnSearch');
+    const searchInput = document.getElementById('custSearch');
+    const doSearch = () => {
+      state.q = searchInput ? searchInput.value : '';
+      loadDashboard();
+    };
+    if (searchBtn) searchBtn.onclick = doSearch;
+    if (searchInput) searchInput.onkeydown = (e) => { if (e.key === 'Enter') doSearch(); };
+    document.querySelectorAll('.toggleCust').forEach(b => {
+      b.onclick = async () => {
+        await KaamzoApp.api('/api/admin/customer/users/' + b.dataset.id, { method: 'PATCH', body: { status: b.dataset.next } });
+        loadDashboard();
+      };
+    });
+    document.querySelectorAll('.refundJob').forEach(b => {
+      b.onclick = async () => {
+        await KaamzoApp.api('/api/jobs/' + b.dataset.id + '/cancel', { method: 'POST' });
+        loadDashboard();
+      };
+    });
+    document.querySelectorAll('.resolveTicket').forEach(b => {
+      b.onclick = async () => {
+        await KaamzoApp.api('/api/admin/customer/tickets/' + b.dataset.id, { method: 'PATCH', body: { status: 'resolved' } });
+        loadDashboard();
+      };
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

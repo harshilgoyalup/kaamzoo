@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer app – top 5 matches · Kaamzo</title>
+<!-- Kaamzo redesign · Mobile: top 5 matches -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+Devanagari:wght@500;600&amp;display=swap">
+<style>body{margin:0}*{box-sizing:border-box}button{font:inherit;cursor:pointer}</style>
+<script src="../../assets/kaamzo-config.js"></script>
+<script src="../../assets/kaamzo-app.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function(){ if(window.KaamzoApp) KaamzoApp.requireAuth("customer"); });</script>
+</head>
+<body>
+<div style="min-height:100vh;background:#E9E2D6;display:flex;justify-content:center;align-items:flex-start;padding:32px 0"><div id="app" style="width:390px;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,0.2)"></div></div>
+<template id="tpl">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #3F5E22; color: #FBF8F2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 22px 20px 0">
+<svg aria-hidden="true" viewBox="0 0 390 300" style="position: absolute; left: 0; top: 0; width: 390px; height: 300px"><path d="M240 0 C 300 60, 420 40, 390 140 L390 0 Z" fill="#4C6E2A"></path><path d="M-20 200 C 60 150, 120 230, 200 180" fill="none" stroke="#4C6E2A" stroke-width="26" stroke-linecap="round"></path></svg>
+<div style="position: relative; display: flex; justify-content: space-between">
+<a href="home.html" aria-label="Back" style="width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.14); color: #FBF8F2; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+<button aria-label="Filters" style="width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.14); color: #FBF8F2; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button>
+</div>
+<div style="position: relative; margin-top: 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #D7E6B8">Plumber · Pipes, taps &amp; motors · ₹800/day</span>
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.8px">Your top 5 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">nearby</span></span>
+</div>
+<div role="tablist" style="position: relative; margin-top: 16px; display: flex; gap: 8px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.12)">
+<button role="tab" aria-selected="true" style="flex: 1; height: 42px; border: 0; border-radius: 999px; background: #FBF8F2; color: #1C1913; font-weight: 800; font-size: 14px">Best match</button>
+<button role="tab" aria-selected="false" style="flex: 1; height: 42px; border: 0; border-radius: 999px; background: transparent; color: #FBF8F2; font-weight: 700; font-size: 14px">Nearest</button>
+</div>
+
+<ol style="position: relative; list-style: none; margin: 20px 0 0; padding: 14px; border-radius: 30px; background: #557A31; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; align-items: center; gap: 10px">
+<span style="flex: 1; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; border-radius: 22px; background: #F7B6CF; color: #4A0F2E"><span style="font-size: 24px; font-weight: 800">#1</span><span style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 14px">[Worker name]</span><span style="font-size: 11px; font-weight: 700">Aadhaar ✓ · within 10 km</span></span></span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #FBF8F2; color: #1C1913; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span>
+</li>
+<li style="display: flex; align-items: center; gap: 10px">
+<span style="flex: 1; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; border-radius: 22px; background: #FBF8F2; color: #1C1913"><span style="font-size: 24px; font-weight: 800">#2</span><span style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 14px">[Worker name]</span><span style="font-size: 11px; font-weight: 700; color: #4A443A">Aadhaar ✓ · within 10 km</span></span></span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #FBF8F2; color: #1C1913; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span>
+</li>
+<li style="display: flex; align-items: center; gap: 10px">
+<span style="flex: 1; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; border-radius: 22px; background: #F5A524; color: #1C1913"><span style="font-size: 24px; font-weight: 800">#3</span><span style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 14px">[Worker name]</span><span style="font-size: 11px; font-weight: 700; color: #3D2A05">Aadhaar ✓ · within 10 km</span></span></span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #FBF8F2; color: #1C1913; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span>
+</li>
+<li style="height: 26px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #E3EED0">+ 2 more ranked by skill, distance &amp; ratings</li>
+</ol>
+
+<div style="position: relative; margin-top: 14px; border-radius: 30px; background: #FBF8F2; color: #1C1913; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: #6F685D">You pay nothing now</span><span style="font-size: 17px; font-weight: 800">Book #1 for today</span></span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #E3F4E8; color: #1D6B36; font-size: 11px; font-weight: 800">ESCROW</span>
+</div>
+<a href="live-job.html" style="height: 52px; border-radius: 999px; background: #1C1913; color: #FBF8F2; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; text-decoration: none">Confirm booking <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<nav aria-label="App" style="position: absolute; left: 16px; right: 16px; bottom: 18px; height: 70px; border-radius: 999px; background: #1C1913; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; box-shadow: 0 14px 30px rgba(28,25,19,0.25)">
+<button aria-label="Home" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: transparent; color: #CFC6B8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg></button>
+<button aria-label="Search" aria-current="page" style="width: 54px; height: 54px; border-radius: 50%; border: 0; background: #F5A524; color: #1C1913; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-3.5-3.5"></path></svg></button>
+<button aria-label="Bookings" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: transparent; color: #CFC6B8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4"></path></svg></button>
+<button aria-label="Payments" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: transparent; color: #CFC6B8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z M16 13h2 M3 7l13-4v4"></path></svg></button>
+<button aria-label="Profile" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: transparent; color: #CFC6B8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></button>
+</nav>
+</div>
+</template>
+<script>
+/* Kaamzo page runtime: renders the {{ }} templates used by the design files.
+   Tiny, dependency-free. Replace with your real framework (React/Next/Vue) when porting. */
+(function () {
+  window.DCLogic = class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState() {} forceUpdate() {}
+  };
+  var FULL = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g, HAS = /\{\{/;
+  var EV = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown' };
+  var BOOL = { disabled: 1, checked: 1, selected: 1, readonly: 1, required: 1, open: 1 };
+  function lit(p) {
+    if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return Number(p); return undefined;
+  }
+  function get(scope, p) {
+    p = p.trim(); var l = lit(p); if (l !== undefined || p === 'null') return l;
+    var parts = p.split('.'), cur = scope;
+    for (var i = 0; i < parts.length; i++) { if (cur == null) return undefined; cur = cur[parts[i]]; }
+    return cur;
+  }
+  function interp(str, scope) { return str.replace(ANY, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); }); }
+  var REFS, VALS;
+  function build(node, scope, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.appendChild(document.createTextNode(HAS.test(c.data) ? interp(c.data, scope) : c.data)); continue; }
+      if (c.nodeType !== 1) continue;
+      var tag = c.localName;
+      if (tag === 'sc-for') {
+        var lm = (c.getAttribute('list') || '').match(FULL), lst = (lm && get(scope, lm[1])) || [], as = c.getAttribute('as') || 'item';
+        for (var i = 0; i < lst.length; i++) { var s = Object.create(scope); s[as] = lst[i]; s.$index = i; build(c, s, out); }
+        continue;
+      }
+      if (tag === 'sc-if') { var m = (c.getAttribute('value') || '').match(FULL); if (m && get(scope, m[1])) build(c, scope, out); continue; }
+      var el = c.cloneNode(false), attrs = Array.prototype.slice.call(el.attributes);
+      for (var k = 0; k < attrs.length; k++) {
+        var n = attrs[k].name, v = attrs[k].value;
+        if (n.indexOf('hint-') === 0) { el.removeAttribute(n); continue; }
+        var fm = v.match(FULL);
+        if (fm) {
+          var val = get(scope, fm[1]);
+          if (n === 'ref') { el.removeAttribute(n); if (typeof val === 'function') REFS.push([val, el]); continue; }
+          if (EV[n]) {
+            el.removeAttribute(n);
+            if (typeof val === 'function') {
+              var evn = EV[n];
+              if (n === 'onchange' && (el.type === 'checkbox' || el.type === 'radio' || el.localName === 'select')) evn = 'change';
+              el.addEventListener(evn, val);
+            }
+            continue;
+          }
+          if (BOOL[n]) { if (val && val !== 'false') { el.setAttribute(n, ''); if (n === 'checked') VALS.push([el, true, 'checked']); } else el.removeAttribute(n); continue; }
+          if (val == null || val === false || typeof val === 'function') { el.removeAttribute(n); continue; }
+          el.setAttribute(n, String(val)); if (n === 'value') VALS.push([el, String(val), 'value']);
+          continue;
+        }
+        if (EV[n]) { el.removeAttribute(n); continue; }
+        if (HAS.test(v)) el.setAttribute(n, interp(v, scope));
+      }
+      build(c, scope, el);
+      out.appendChild(el);
+    }
+  }
+  function pathOf(n, root) { var p = []; while (n && n !== root) { p.unshift(Array.prototype.indexOf.call(n.parentNode.childNodes, n)); n = n.parentNode; } return p; }
+  function nodeAt(p, root) { var n = root; for (var i = 0; i < p.length && n; i++) n = n.childNodes[p[i]]; return n; }
+  window.Kaamzo = {
+    mount: function (Comp, props, tpl, root) {
+      var inst = new Comp(props || {}); if (!inst.state) inst.state = {};
+      function render() {
+        var act = document.activeElement, apath = act && root.contains(act) ? pathOf(act, root) : null, sel = null;
+        var valLen = (act && typeof act.value === 'string') ? act.value.length : 0;
+        try { if (act && act.selectionStart != null) sel = [act.selectionStart, act.selectionEnd]; } catch (e) {}
+        if (!sel && apath) sel = [valLen, valLen];
+        REFS = []; VALS = [];
+        var frag = document.createDocumentFragment();
+        build(tpl.content, inst.renderVals(), frag);
+        root.replaceChildren(frag);
+        VALS.forEach(function (v) { v[0][v[2]] = v[1]; });
+        REFS.forEach(function (r) { r[0](r[1]); });
+        if (apath) { var nd = nodeAt(apath, root); if (nd && nd.focus) { nd.focus(); try { if (sel && sel[0] != null) nd.setSelectionRange(sel[0], sel[1]); } catch (e) { var cv = nd.value; nd.value = ''; nd.value = cv; } } }
+      }
+      inst.setState = function (o, cb) {
+        var prev = Object.assign({}, inst.state);
+        Object.assign(inst.state, typeof o === 'function' ? o(inst.state, inst.props) : o);
+        render(); if (inst.componentDidUpdate) inst.componentDidUpdate(inst.props, prev); if (cb) cb();
+      };
+      inst.forceUpdate = render;
+      render(); if (inst.componentDidMount) inst.componentDidMount();
+      return inst;
+    }
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+Kaamzo.mount(Component, {}, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

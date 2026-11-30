@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register – customer or worker · Kaamzo</title>
+<!-- Kaamzo redesign · Register: customer or worker (step by step) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Caveat:wght@600&amp;family=Noto+Sans+Devanagari:wght@500;600&amp;display=swap">
+<script src="../assets/kaamzo-config.js"></script>
+<script src="../assets/kaamzo-app.js"></script>
+<style>
+body{margin:0;background:#FBF8F2}
+*{box-sizing:border-box}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+a{color:#7A4E00}
+input::placeholder{color:#857D70}
+input:focus{outline:3px solid rgba(245,165,36,.45);outline-offset:1px}
+input[type=range]{accent-color:#E8930C}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="position: relative; min-height: 100vh; overflow: hidden; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1C1913; background: linear-gradient(180deg, #C7DCEC 0%, #E9E4DC 45%, #F6E2CF 100%)">
+<svg role="img" aria-label="A city construction site at golden hour: a painter on a ladder rolling marigold paint onto a wall, and a mason in a hard hat laying bricks beside bamboo scaffolding, with a glass of chai on the wall" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 520px">
+<defs>
+<pattern id="rbrick" x="0" y="0" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#D9C7AE"></rect><rect x="1.5" y="1.5" width="41" height="8.5" rx="2" fill="#C9744C"></rect><rect x="-20.5" y="12.5" width="41" height="8.5" rx="2" fill="#BE6A43"></rect><rect x="23.5" y="12.5" width="41" height="8.5" rx="2" fill="#C66F47"></rect></pattern>
+<linearGradient id="rpaint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3AE4E"></stop><stop offset="1" stop-color="#F9C979"></stop></linearGradient>
+<linearGradient id="rplaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5EBDD"></stop><stop offset="1" stop-color="#E6D5BE"></stop></linearGradient>
+<linearGradient id="rfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C3A5"></stop><stop offset="1" stop-color="#BFA585"></stop></linearGradient>
+<linearGradient id="rshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3A20" stop-opacity="0"></stop><stop offset="1" stop-color="#5A3A20" stop-opacity="0.2"></stop></linearGradient>
+<radialGradient id="rsun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE3A8" stop-opacity="0.95"></stop><stop offset="1" stop-color="#FFD08A" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="rlight" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity="0.35"></stop><stop offset="0.6" stop-color="#FFD9A0" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="rwin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE2F1"></stop><stop offset="1" stop-color="#9FC1E0"></stop></linearGradient>
+<filter id="rgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<circle cx="1180" cy="150" r="190" fill="url(#rsun)"></circle>
+<circle cx="1180" cy="150" r="42" fill="#FFDB8E" opacity="0.9"></circle>
+<path d="M0 200 L0 113 L64 113 L64 144 L138 144 L138 155 L200 155 L200 143 L255 143 L255 96 L320 96 L320 109 L383 109 L383 157 L474 157 L474 98 L553 98 L553 111 L632 111 L632 87 L713 87 L713 109 L775 109 L775 98 L830 98 L830 158 L894 158 L894 126 L988 126 L988 108 L1071 108 L1071 112 L1151 112 L1151 146 L1247 146 L1247 127 L1339 127 L1339 152 L1395 152 L1395 81 L1469 81 L1440 200 Z" fill="#D8C9D2" opacity="0.75"></path>
+<g fill="#F3E3D0" opacity="0.7"><rect x="782" y="123" width="6" height="8"></rect><rect x="1363" y="117" width="6" height="8"></rect><rect x="703" y="140" width="6" height="8"></rect><rect x="186" y="173" width="6" height="8"></rect><rect x="1340" y="176" width="6" height="8"></rect><rect x="435" y="184" width="6" height="8"></rect><rect x="301" y="187" width="6" height="8"></rect><rect x="141" y="179" width="6" height="8"></rect><rect x="86" y="172" width="6" height="8"></rect><rect x="407" y="128" width="6" height="8"></rect><rect x="1195" y="168" width="6" height="8"></rect><rect x="1206" y="166" width="6" height="8"></rect><rect x="595" y="181" width="6" height="8"></rect><rect x="740" y="164" width="6" height="8"></rect><rect x="286" y="130" width="6" height="8"></rect><rect x="1241" y="122" width="6" height="8"></rect><rect x="1099" y="150" width="6" height="8"></rect><rect x="741" y="173" width="6" height="8"></rect><rect x="1041" y="189" width="6" height="8"></rect><rect x="414" y="149" width="6" height="8"></rect><rect x="317" y="155" width="6" height="8"></rect><rect x="1092" y="146" width="6" height="8"></rect><rect x="1054" y="119" width="6" height="8"></rect><rect x="1049" y="179" width="6" height="8"></rect><rect x="460" y="154" width="6" height="8"></rect><rect x="509" y="111" width="6" height="8"></rect><rect x="615" y="153" width="6" height="8"></rect><rect x="460" y="144" width="6" height="8"></rect><rect x="78" y="164" width="6" height="8"></rect><rect x="531" y="158" width="6" height="8"></rect><rect x="621" y="163" width="6" height="8"></rect><rect x="368" y="160" width="6" height="8"></rect><rect x="248" y="131" width="6" height="8"></rect><rect x="1368" y="113" width="6" height="8"></rect><rect x="423" y="130" width="6" height="8"></rect><rect x="624" y="124" width="6" height="8"></rect><rect x="37" y="158" width="6" height="8"></rect><rect x="710" y="131" width="6" height="8"></rect><rect x="1175" y="165" width="6" height="8"></rect><rect x="484" y="127" width="6" height="8"></rect></g>
+<g stroke="#B7A3AE" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1330 200 V40"></path><path d="M1240 46 H1420"></path><path d="M1330 40 L1250 46 M1330 40 L1410 46"></path><path d="M1270 46 V86"></path></g><rect x="1260" y="86" width="20" height="12" fill="#B7A3AE"></rect>
+<g fill="none" stroke="#5B4A48" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0; 60 -10; 0 0" dur="16s" repeatCount="indefinite"></animateTransform><path d="M520 60 q7 -8 14 0 q7 -8 14 0"></path><path d="M556 44 q7 -8 14 0 q7 -8 14 0"></path><path d="M590 70 q7 -8 14 0 q7 -8 14 0"></path><path d="M980 40 q7 -8 14 0 q7 -8 14 0"></path><path d="M1010 58 q7 -8 14 0 q7 -8 14 0"></path></g>
+<g transform="translate(0 100)">
+<g stroke="#C9A46A" stroke-width="9" stroke-linecap="round"><path d="M985 60 V380"></path><path d="M1135 50 V380"></path><path d="M1060 40 V180"></path><path d="M970 110 H1150"></path><path d="M975 70 L1145 160" stroke-width="6"></path></g>
+<g fill="#8C6A3A"><rect x="978" y="105" width="14" height="10" rx="3"></rect><rect x="1128" y="105" width="14" height="10" rx="3"></rect><rect x="1053" y="105" width="14" height="10" rx="3"></rect></g>
+<rect x="960" y="128" width="200" height="12" rx="3" fill="#A8834F"></rect>
+<path d="M0 70 H880 V380 H0 Z" fill="url(#rplaster)"></path>
+<path d="M0 70 H380 C 392 110, 372 150, 390 190 C 404 230, 380 270, 396 310 C 404 340, 388 362, 394 380 H0 Z" fill="url(#rpaint)"></path>
+<g stroke="#EFA03E" stroke-width="12" opacity="0.28" stroke-linecap="round"><path d="M28 82 V370"></path><path d="M72 82 V370"></path><path d="M116 82 V370"></path><path d="M160 82 V370"></path><path d="M204 82 V370"></path><path d="M248 82 V370"></path><path d="M292 82 V370"></path><path d="M336 82 V370"></path></g>
+<g stroke="#FFE0A8" stroke-width="4" opacity="0.5" stroke-linecap="round"><path d="M38 90 V360"></path><path d="M126 90 V360"></path><path d="M214 90 V360"></path><path d="M302 90 V360"></path></g>
+<g fill="#F3AE4E"><path d="M392 150 q4 0 4 6 v18 a4 4 0 0 1-8 0 v-18 q0-6 4-6 z"></path><path d="M386 250 q4 0 4 6 v26 a4 4 0 0 1-8 0 v-26 q0-6 4-6 z"></path><path d="M398 300 q4 0 4 6 v12 a4 4 0 0 1-8 0 v-12 q0-6 4-6 z"></path></g>
+<rect x="0" y="60" width="892" height="12" rx="2" fill="#C8B293"></rect>
+<g><rect x="552" y="112" width="186" height="166" rx="8" fill="#C8B293"></rect><rect x="560" y="120" width="170" height="150" rx="6" fill="url(#rwin)"></rect><path d="M575 135 L615 135 L575 175 Z" fill="#FFFFFF" opacity="0.4"></path><path d="M645 120 V270 M560 195 H730" stroke="#F5EBDD" stroke-width="8"></path><rect x="548" y="268" width="194" height="12" rx="3" fill="#B9A07E"></rect><path d="M676 268 l6 -24 h22 l6 24 z" fill="#B5643E"></path><g fill="#5E7A3A"><ellipse cx="684" cy="236" rx="8" ry="16" transform="rotate(-25 684 236)"></ellipse><ellipse cx="700" cy="232" rx="8" ry="18" transform="rotate(20 700 232)"></ellipse><ellipse cx="692" cy="226" rx="7" ry="18"></ellipse></g></g>
+<path d="M800 72 V140" stroke="#5B4A48" stroke-width="2"></path><circle cx="800" cy="150" r="30" fill="#FFE3A0" opacity="0.35"></circle><circle cx="800" cy="148" r="11" fill="#FFE7B0"></circle><rect x="795" y="134" width="10" height="8" fill="#5B4A48"></rect>
+<path d="M880 380 V180 H1000 V200 H1000 V248 H1120 V178 H1440 V380 Z" fill="url(#rbrick)"></path>
+<path d="M880 380 V180 H1000 V248 H1120 V178 H1440 V380 Z" fill="url(#rshade)"></path>
+<g><rect x="1150" y="166" width="150" height="12" rx="3" fill="#2E9E57"></rect><rect x="1215" y="168" width="22" height="8" rx="3" fill="#DDF5E5"></rect><circle cx="1226" cy="172" r="2.5" fill="#2E9E57"></circle></g>
+<path d="M880 172 L1440 170" stroke="#E5484D" stroke-width="1.5" opacity="0.8"></path>
+<g><path d="M1352 178 h18 l-2 -26 h-14 z" fill="#FFFFFF" opacity="0.75"></path><path d="M1353 170 h16 l-1 -12 h-14 z" fill="#C98A4E"></path><g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"><path d="M1358 146 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="0.15;0.7;0.15" dur="3s" repeatCount="indefinite"></animate></path><path d="M1366 148 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="0.6;0.15;0.6" dur="3s" repeatCount="indefinite"></animate></path></g><path d="M1390 178 h34 v-22 a17 14 0 0 0 -34 0 z" fill="#8A97A6"></path><path d="M1424 162 l12 -8" stroke="#8A97A6" stroke-width="5" stroke-linecap="round"></path><rect x="1400" y="138" width="14" height="6" rx="2" fill="#6B7684"></rect></g>
+<rect x="0" y="378" width="1440" height="44" fill="url(#rfloor)"></rect>
+<rect x="0" y="378" width="1440" height="6" fill="#5A3A20" opacity="0.12"></rect>
+<path d="M120 384 Q 300 376 560 386 L 580 422 L 100 422 Z" fill="#F4EEE3"></path><path d="M180 396 Q 300 392 420 400" stroke="#E6DCCB" stroke-width="3" fill="none"></path>
+<g fill="#F3AE4E"><circle cx="271" cy="410" r="4"></circle><circle cx="216" cy="403" r="4"></circle><circle cx="392" cy="412" r="4"></circle><circle cx="183" cy="411" r="2"></circle><circle cx="390" cy="400" r="4"></circle><circle cx="269" cy="398" r="4"></circle><circle cx="390" cy="409" r="4"></circle><circle cx="393" cy="404" r="4"></circle><circle cx="227" cy="399" r="4"></circle><circle cx="227" cy="408" r="3"></circle><circle cx="529" cy="392" r="4"></circle><circle cx="182" cy="397" r="4"></circle><circle cx="171" cy="401" r="2"></circle><circle cx="287" cy="407" r="4"></circle></g>
+<g fill="#5A3A20" opacity="0.18"><ellipse cx="475" cy="404" rx="70" ry="6"></ellipse><ellipse cx="222" cy="406" rx="34" ry="5"></ellipse></g>
+<g stroke="#B07A4A" stroke-width="8" stroke-linecap="round"><path d="M430 400 L470 236"></path><path d="M520 400 L482 236"></path></g>
+<g stroke="#B07A4A" stroke-width="6"><path d="M438 366 H512"></path><path d="M446 330 H504"></path><path d="M454 296 H496"></path></g>
+<path d="M450 236 L452 266 Q454 280 456 294 L472 294 Q472 276 474 262 L476 244 Z" fill="#7E99BF"></path>
+<path d="M476 244 L480 264 Q482 280 482 294 L498 294 Q500 276 500 262 L502 236 Z" fill="#7E99BF"></path>
+<path d="M462 268 l8 0 M488 268 l8 0" stroke="#5E7AA3" stroke-width="2" stroke-linecap="round"></path>
+<path d="M450 292 h24 q6 0 6 6 v2 h-30 z M478 292 h24 q6 0 6 6 v2 h-30 z" fill="#3A3A44"></path>
+<path d="M446 184 Q446 168 462 165 L490 165 Q506 168 506 184 L503 240 Q476 247 449 240 Z" fill="#E3EAE6"></path>
+<path d="M462 165 L476 178 L490 165" fill="none" stroke="#C9D4DC" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M454 196 H498 L502 240 Q476 247 450 240 Z" fill="#7E99BF"></path>
+<path d="M452 170 L458 198 M500 170 L494 198" stroke="#7E99BF" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="458" cy="199" r="3" fill="#E3EAE6"></circle><circle cx="494" cy="199" r="3" fill="#E3EAE6"></circle>
+<rect x="463" y="205" width="26" height="20" rx="3" fill="none" stroke="#5E7AA3" stroke-width="2.5"></rect>
+<path d="M451 232 Q476 238 501 232" stroke="#5E7AA3" stroke-width="2.5" fill="none"></path>
+<g fill="#F3AE4E"><circle cx="456" cy="228" r="3.5"></circle><circle cx="494" cy="236" r="3"></circle><circle cx="482" cy="212" r="2.5"></circle><circle cx="470" cy="262" r="3"></circle></g>
+<path d="M500 178 Q510 190 510 206" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path>
+<path d="M510 206 L514 222" stroke="#F1C7A3" stroke-width="11" stroke-linecap="round"></path>
+<rect x="503" y="222" width="24" height="26" rx="4" fill="#E89A5A"></rect><rect x="503" y="222" width="24" height="7" fill="#F3AE4E"></rect><path d="M505 222 q10 -10 20 0" fill="none" stroke="#5B6470" stroke-width="2.5"></path>
+<ellipse cx="514" cy="224" rx="7" ry="6" fill="#F1C7A3"></ellipse>
+<g><animateTransform attributeName="transform" type="rotate" values="0 452 176; -7 452 176; 3 452 176; 0 452 176" dur="2.6s" repeatCount="indefinite"></animateTransform><path d="M420 130 L372 92" stroke="#6B6B74" stroke-width="6" stroke-linecap="round"></path><g transform="rotate(-40 366 86)"><rect x="340" y="78" width="54" height="18" rx="9" fill="#F3AE4E"></rect><rect x="340" y="78" width="54" height="6" rx="3" fill="#FBD596"></rect></g><path d="M452 176 Q440 166 434 152" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path><path d="M434 152 L423 134" stroke="#F1C7A3" stroke-width="11" stroke-linecap="round"></path><ellipse cx="420" cy="129" rx="7.5" ry="7" fill="#F1C7A3"></ellipse><path d="M414 126 q6 -3 12 2" stroke="#E2B08A" stroke-width="2" fill="none"></path></g>
+<path d="M469 150 h14 v17 q-7 4 -14 0 z" fill="#E9B592"></path>
+<circle cx="476" cy="136" r="25" fill="#F1C7A3"></circle>
+<path d="M451 134 q2 -22 25 -24 q23 2 25 24 q-6 -10 -16 -10 q-4 6 -12 6 q-10 0 -22 4 z" fill="#4A2E22"></path>
+<path d="M448 124 q28 -30 56 0 l-4 6 q-24 -18 -48 0 z" fill="#EEF2F4"></path><rect x="447" y="120" width="58" height="8" rx="4" fill="#C9D4DC"></rect>
+<circle cx="451" cy="139" r="5" fill="#E9B592"></circle><circle cx="501" cy="139" r="5" fill="#E9B592"></circle>
+<ellipse cx="467" cy="139" rx="2.6" ry="3.4" fill="#2B2420"></ellipse><ellipse cx="485" cy="139" rx="2.6" ry="3.4" fill="#2B2420"></ellipse>
+<circle cx="459" cy="148" r="7" fill="#F2938A" opacity="0.6"></circle><circle cx="493" cy="148" r="7" fill="#F2938A" opacity="0.6"></circle>
+<path d="M470 150 q6 6 12 0 z" fill="#B5473F"></path>
+<path d="M300 392 h70 l10 14 h-90 z" fill="#C9CED6"></path><path d="M306 394 h58 l5 7 h-68 z" fill="#F3AE4E"></path>
+<g><path d="M200 360 h44 l-4 44 h-36 z" fill="#FFFFFF"></path><rect x="198" y="356" width="48" height="8" rx="3" fill="#E9DFCC"></rect><path d="M204 374 h36" stroke="#F3AE4E" stroke-width="12"></path><path d="M200 358 q22 -26 44 0" fill="none" stroke="#5B6470" stroke-width="3"></path><path d="M212 364 v16" stroke="#F3AE4E" stroke-width="4" stroke-linecap="round"></path></g>
+<g><rect x="610" y="370" width="54" height="34" rx="6" fill="#B5643E"></rect><circle cx="626" cy="388" r="9" fill="#5B3A2A"></circle><rect x="640" y="380" width="18" height="4" rx="2" fill="#F5EBDD"></rect><rect x="640" y="390" width="18" height="4" rx="2" fill="#F5EBDD"></rect><path d="M650 370 l14 -22" stroke="#5B4A48" stroke-width="2.5"></path></g>
+<g fill="none" stroke="#5B4A48" stroke-width="2" stroke-linecap="round"><path d="M674 362 q6 -6 0 -12"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"></animate></path><path d="M682 366 q10 -10 0 -20"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite"></animate></path></g>
+<path d="M1032 186 Q1032 170 1050 167 L1082 167 Q1100 170 1100 186 L1098 252 H1034 Z" fill="#E3EAE6"></path>
+<path d="M1050 167 L1066 181 L1082 167" fill="none" stroke="#C9D4DC" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M1040 198 H1092 L1094 252 H1038 Z" fill="#7E99BF"></path>
+<path d="M1042 172 L1048 200 M1090 172 L1084 200" stroke="#7E99BF" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="1048" cy="201" r="3" fill="#E3EAE6"></circle><circle cx="1084" cy="201" r="3" fill="#E3EAE6"></circle>
+<rect x="1053" y="208" width="26" height="20" rx="3" fill="none" stroke="#5E7AA3" stroke-width="2.5"></rect>
+<path d="M1060 208 v-6" stroke="#E5484D" stroke-width="3" stroke-linecap="round"></path>
+<path d="M1094 180 Q1106 194 1106 210" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path>
+<path d="M1106 210 L1104 228" stroke="#D9A27A" stroke-width="11" stroke-linecap="round"></path>
+<ellipse cx="1104" cy="233" rx="8" ry="7" fill="#E0B341"></ellipse>
+<g><animateTransform attributeName="transform" type="rotate" values="0 1040 182; 7 1040 182; 0 1040 182" dur="1.4s" repeatCount="indefinite"></animateTransform><path d="M1040 182 Q1028 194 1028 212" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path><path d="M1028 212 L1024 228" stroke="#D9A27A" stroke-width="11" stroke-linecap="round"></path><ellipse cx="1023" cy="232" rx="8" ry="7" fill="#E0B341"></ellipse><path d="M1018 236 l-4 8 M1014 244 l-22 6 l8 -14 z" stroke="#5B6470" stroke-width="3" fill="#9AA3AD" stroke-linejoin="round"></path></g>
+<path d="M1059 152 h14 v17 q-7 4 -14 0 z" fill="#CB9068"></path>
+<circle cx="1066" cy="138" r="25" fill="#D9A27A"></circle>
+<path d="M1043 140 q0 -16 10 -20 h26 q10 4 10 20 q-6 -8 -14 -8 h-18 q-8 0 -14 8 z" fill="#3A2418"></path>
+<path d="M1038 128 a28 26 0 0 1 56 0 Z" fill="#E8C15A"></path><rect x="1034" y="125" width="64" height="8" rx="4" fill="#D4A93E"></rect><path d="M1066 103 V126" stroke="#D4A93E" stroke-width="5"></path>
+<path d="M1043 136 q-2 18 6 22 M1089 136 q2 18 -6 22" stroke="#B88A30" stroke-width="2" fill="none"></path>
+<circle cx="1041" cy="142" r="5" fill="#CB9068"></circle><circle cx="1091" cy="142" r="5" fill="#CB9068"></circle>
+<ellipse cx="1057" cy="142" rx="2.6" ry="3.4" fill="#2B2420"></ellipse><ellipse cx="1075" cy="142" rx="2.6" ry="3.4" fill="#2B2420"></ellipse>
+<path d="M1053 135 q4 -3 8 0 M1071 135 q4 -3 8 0" stroke="#3A2418" stroke-width="2" fill="none" stroke-linecap="round"></path>
+<circle cx="1049" cy="151" r="7" fill="#F2938A" opacity="0.55"></circle><circle cx="1083" cy="151" r="7" fill="#F2938A" opacity="0.55"></circle>
+<path d="M1059 151 q7 7 14 0" fill="none" stroke="#3A2418" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M1000 380 V248 H1120 V380 Z" fill="url(#rbrick)"></path><path d="M1000 380 V248 H1120 V380 Z" fill="url(#rshade)"></path>
+<path d="M1002 246 h46" stroke="#9E9488" stroke-width="5" stroke-linecap="round"></path><rect x="1004" y="228" width="40" height="16" rx="3" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect>
+<ellipse cx="1310" cy="388" rx="90" ry="7" fill="#5A3A20" opacity="0.22"></ellipse>
+<g><rect x="1230" y="370" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1276" y="370" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1322" y="370" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1252" y="356" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1298" y="356" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1344" y="356" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1230" y="342" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1276" y="342" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1322" y="342" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1252" y="328" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1298" y="328" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect></g>
+<g><ellipse cx="1170" cy="406" rx="52" ry="14" fill="#2B2420"></ellipse><ellipse cx="1170" cy="400" rx="46" ry="10" fill="#9E9488"></ellipse><path d="M1190 396 l34 -26" stroke="#7A4E2E" stroke-width="5" stroke-linecap="round"></path></g>
+</g>
+<rect width="1440" height="520" fill="url(#rlight)"></rect>
+<rect width="1440" height="520" filter="url(#rgrain)" opacity="0.09"></rect>
+
+</svg>
+
+<header style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 22px 24px">
+<a href="../index.html" style="text-decoration: none; color: #1C1913; font-weight: 800; font-size: 24px; letter-spacing: -0.4px">kaamzo<span style="color: #E8930C">.</span></a>
+<span style="display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; color: #3D3830">Already registered? <a href="../index.html#signin" style="padding: 10px 16px; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 700; text-decoration: none">Sign in</a></span>
+</header>
+
+<main style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 12px 24px 540px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+
+<!-- LEFT: live ID card -->
+<aside aria-label="Your Kaamzo profile preview" style="flex: 1 1 360px; max-width: 460px; display: flex; flex-direction: column; gap: 18px; padding-top: 18px">
+<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 34px; line-height: 1.05; color: #3D2A05">{{tagline}}</p>
+<div style="position: relative; overflow: hidden; border-radius: 30px; background: {{cardBg}}; color: {{cardFg}}; padding: 24px; box-shadow: 0 30px 60px rgba(80,50,10,0.18); transform: rotate(-2deg)">
+<div aria-hidden="true" style="position: absolute; right: -50px; top: -50px; width: 200px; height: 200px; border-radius: 50%; background: {{cardBlob}}"></div>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 800; font-size: 18px">kaamzo<span style="color: #E8930C">.</span> <span style="font-weight: 600; font-size: 12px; opacity: 0.8">ID</span></span>
+<span style="padding: 6px 12px; border-radius: 999px; background: {{chipBg}}; color: {{chipFg}}; font-size: 11px; font-weight: 800; letter-spacing: 0.6px">{{roleLabel}}</span>
+</div>
+<div style="position: relative; margin-top: 20px; display: flex; gap: 16px; align-items: center">
+<span style="width: 76px; height: 76px; border-radius: 24px; background: {{avatarBg}}; color: {{avatarFg}}; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; flex: 0 0 auto">{{initial}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 24px; font-weight: 800; line-height: 1.1">{{displayName}}</span>
+<span style="font-size: 13px; font-weight: 600; opacity: 0.85">{{displaySub}}</span>
+</span>
+</div>
+<dl style="position: relative; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{cardRows}}" as="r" hint-placeholder-count="4">
+<div style="padding: 10px 12px; border-radius: 14px; background: {{r.bg}}"><dt style="font-size: 10px; font-weight: 800; letter-spacing: 0.6px; opacity: 0.7">{{r.k}}</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.v}}</dd></div>
+</sc-for>
+</dl>
+</div>
+<sc-if value="{{hasRole}}" hint-placeholder-val="{{ false }}">
+<ol style="list-style: none; margin: 4px 0 0; padding: 16px; border-radius: 24px; background: rgba(255,255,255,0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{stepList}}" as="s" hint-placeholder-count="8">
+<li style="display: flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px; border-radius: 999px; background: {{s.bg}}; color: {{s.fg}}; font-size: 12px; font-weight: 700">
+<span style="width: 20px; height: 20px; border-radius: 50%; background: {{s.dotBg}}; color: {{s.dotFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{s.mark}}</span>{{s.label}}</li>
+</sc-for>
+</ol>
+</sc-if>
+</aside>
+
+<!-- RIGHT: the question card -->
+<section ref="{{cardRef}}" aria-live="polite" style="flex: 1 1 440px; max-width: 560px; border-radius: 34px; background: rgba(255,255,255,0.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 30px 70px rgba(80,50,10,0.16); padding: 30px">
+
+<!-- ROLE PICK -->
+<sc-if value="{{showRole}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 1px; color: #7A4E00">CREATE YOUR ACCOUNT</span>
+<h1 style="margin: 0; font-size: 40px; line-height: 1.02; letter-spacing: -1.2px; font-weight: 800">How will you use <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">Kaamzo?</span></h1>
+<button onClick="{{pickCustomer}}" style="text-align: left; border: 2px solid #E9DFCC; border-radius: 26px; background: #FFFFFF; padding: 20px; display: flex; align-items: center; gap: 16px">
+<span style="width: 60px; height: 60px; border-radius: 20px; background: #DCEBFF; color: #123A6B; display: flex; align-items: center; justify-content: center; flex: 0 0 auto" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 20px; font-weight: 800">I need a worker</span><span style="font-size: 14px; color: #4A443A">Customer / employer · hire verified help</span></span>
+<span style="font-size: 22px" aria-hidden="true">→</span>
+</button>
+<div style="display: flex; align-items: center; gap: 12px; color: #857D70; font-size: 12px; font-weight: 700"><span style="flex: 1; height: 1px; background: #E9DFCC"></span>OR<span style="flex: 1; height: 1px; background: #E9DFCC"></span></div>
+<button style="height: 54px; border-radius: 999px; border: 1px solid #E5DCCB; background: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"></path><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-10l-7.8 6C6.6 42.6 14.6 48 24 48z"></path></svg>Continue with Google</button>
+</div>
+</sc-if>
+
+<!-- STEPS -->
+<sc-if value="{{showStep}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #EFE7DA">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+<button type="button" onClick="{{googleSignIn}}" style="flex:1 1 200px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #E5DCCB;background:#FFFFFF;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;color:#1C1913">
+<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"></path><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-10l-7.8 6C6.6 42.6 14.6 48 24 48z"></path></svg>Continue with Google</button>
+<button type="button" onClick="{{toggleSignInMode}}" style="height:44px;padding:0 16px;border-radius:999px;border:1px solid #E8D3A8;background:#FFF7E3;color:#7A4E00;font-weight:800;font-size:13px">{{signInToggleLabel}}</button>
+</div>
+<sc-if value="{{hasAuthErr}}" hint-placeholder-val="{{ false }}">
+<div style="padding:10px 14px;border-radius:14px;background:#FFE1E1;color:#991B1B;font-size:13px;font-weight:700">{{authErr}}</div>
+</sc-if>
+<sc-if value="{{hasAuthInfo}}" hint-placeholder-val="{{ false }}">
+<div style="padding:10px 14px;border-radius:14px;background:#E3F4E8;color:#1D6B36;font-size:13px;font-weight:700">{{authInfo}}</div>
+</sc-if>
+</div>
+<sc-if value="{{showSignInBox}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitLogin}}" style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.8px">Sign in to <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">Kaamzo</span></h2>
+<p style="margin:0;font-size:14px;color:#4A443A">Sign in is mandatory to browse workers, post jobs, or view bookings.</p>
+<input type="text" placeholder="Username or Gmail" value="{{loginId}}" onChange="{{setLoginId}}" style="height:54px;padding:0 16px;border-radius:16px;border:2px solid #E9DFCC;font:inherit;font-size:16px;font-weight:600">
+<input type="password" placeholder="Password" value="{{loginPw}}" onChange="{{setLoginPw}}" style="height:54px;padding:0 16px;border-radius:16px;border:2px solid #E9DFCC;font:inherit;font-size:16px;font-weight:600">
+<button type="submit" style="height:54px;border-radius:999px;border:0;background:#1C1913;color:#FBF8F2;font-weight:800;font-size:15px">Sign in</button>
+</form>
+</sc-if>
+<sc-if value="{{showWizard}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5DCCB; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #6F685D"><span>{{roleShort}}</span><span>Step {{stepNum}} of {{stepTotal}}</span></span>
+<span style="height: 8px; border-radius: 8px; background: #EFE7DA; overflow: hidden"><span style="display: block; height: 8px; width: {{pct}}; border-radius: 8px; background: #E8930C; transition: width 400ms ease"></span></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 34px; line-height: 1.08; letter-spacing: -1px; font-weight: 800">{{q}} <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">{{qAccent}}</span></h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A443A">{{sub}}</p>
+</div>
+
+<!-- text fields -->
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: center"><label for="{{f.id}}" style="font-size: 13px; font-weight: 800">{{f.label}}</label><span style="font-size: 11px; font-weight: 800; color: #7A4E00">{{f.tag}}</span></span>
+<div style="display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 16px; border-radius: 18px; border: 2px solid {{f.border}}; background: #FFFFFF">
+<sc-if value="{{f.hasPrefix}}" hint-placeholder-val="{{ false }}"><span style="padding: 6px 10px; border-radius: 10px; background: #F4EEE3; font-weight: 800; font-size: 15px">{{f.prefix}}</span></sc-if>
+<input id="{{f.id}}" type="{{f.type}}" inputMode="{{f.inputMode}}" placeholder="{{f.ph}}" value="{{f.value}}" onChange="{{f.onChange}}" autoComplete="off" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font: inherit; font-size: 18px; font-weight: 600; color: #1C1913">
+<sc-if value="{{f.isPw}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{togglePw}}" style="height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: #F4EEE3; font-size: 12px; font-weight: 800">{{pwLabel}}</button></sc-if>
+<sc-if value="{{f.ok}}" hint-placeholder-val="{{ false }}"><span aria-label="Looks good" style="width: 30px; height: 30px; border-radius: 50%; background: #2E9E57; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span></sc-if>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #6F685D">{{f.hint}}</span>
+</div>
+</sc-for>
+
+<sc-if value="{{showSnap}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{snap}}" style="align-self: flex-start; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #E8D3A8; background: #FFF7E3; color: #7A4E00; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>Snap my real-world address</button>
+</sc-if>
+
+<!-- trade picker -->
+<sc-if value="{{showTrade}}" hint-placeholder-val="{{ false }}">
+<div role="radiogroup" aria-label="Your trade" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{trades}}" as="t" hint-placeholder-count="9">
+<button type="button" role="radio" aria-checked="{{t.sel}}" onClick="{{t.pick}}" style="border-radius: 20px; border: 2px solid {{t.border}}; background: {{t.bg}}; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #1C1913">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: {{t.iconBg}}; color: {{t.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg></span>
+<span style="font-size: 13px; font-weight: 800">{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- wage + experience -->
+<sc-if value="{{showWage}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 18px; border-radius: 22px; background: #FFF0BF; display: flex; flex-direction: column; gap: 10px">
+<label for="wage" style="display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800">Daily wage expectation <span style="font-family: 'Instrument Serif', serif; font-size: 40px; font-weight: 400">₹{{wage}}<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700"> /day</span></span></label>
+<input id="wage" type="range" min="300" max="2500" step="50" value="{{wage}}" onChange="{{setWage}}">
+<span style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6B4600"><span>₹300</span><span>You keep 80% · ₹{{take}} per day</span><span>₹2,500</span></span>
+</div>
+<div style="padding: 14px 18px; border-radius: 22px; background: #DCEBFF; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 800">Experience</span>
+<span style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{expDown}}" aria-label="Less experience" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 22px; font-weight: 800">−</button>
+<span style="min-width: 76px; text-align: center; font-size: 24px; font-weight: 800">{{exp}} yrs</span>
+<button type="button" onClick="{{expUp}}" aria-label="More experience" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1C1913; color: #FBF8F2; font-size: 22px; font-weight: 800">+</button>
+</span>
+</div>
+</div>
+</sc-if>
+
+<!-- face photo -->
+<sc-if value="{{showPhoto}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px; border-radius: 24px; background: #FFF7E3; border: 1px solid #F1DEB4">
+<span style="width: 150px; height: 150px; border-radius: 50%; border: 4px dashed {{photoRing}}; background: {{photoBg}}; color: {{photoFg}}; display: flex; align-items: center; justify-content: center">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{photoIcon}}"></path></svg></span>
+<span style="font-size: 14px; font-weight: 800; color: {{photoStatusColor}}">{{photoStatus}}</span>
+<span style="display: flex; gap: 8px">
+<button type="button" onClick="{{takePhoto}}" style="height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 800; font-size: 14px">Take live selfie</button>
+<button type="button" onClick="{{takePhoto}}" style="height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #E5DCCB; background: #FFFFFF; font-weight: 800; font-size: 14px">Upload photo</button>
+</span>
+<span style="font-size: 12px; color: #6B4600; text-align: center; line-height: 1.5">Mandatory anti-child-labour check under the Child Labour (Prohibition and Regulation) Act.</span>
+</div>
+</sc-if>
+
+<!-- age -->
+<sc-if value="{{showAge}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800">Age in years (18+)<input type="number" inputMode="numeric" placeholder="e.g. 24" value="{{age}}" onChange="{{setAge}}" style="height: 60px; border-radius: 18px; border: 2px solid {{ageBorder}}; background: #FFFFFF; padding: 0 16px; font: inherit; font-size: 18px; font-weight: 600"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800">Date of birth<input type="date" value="{{dob}}" onChange="{{setDob}}" style="height: 60px; border-radius: 18px; border: 2px solid #E9DFCC; background: #FFFFFF; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 600"></label>
+</div>
+<span style="font-size: 12px; font-weight: 800; color: #B42318">{{ageError}}</span>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 18px; background: #FFF7E3; font-size: 13px; line-height: 1.5; color: #3D3830; cursor: pointer">
+<input type="checkbox" checked="{{declare}}" onChange="{{toggleDeclare}}" style="width: 22px; height: 22px; margin: 0; accent-color: #E8930C; flex: 0 0 auto">
+I declare that I am 18 years of age or older. I understand that child labour is strictly prohibited on Kaamzo and my face photo will be audited.</label>
+</div>
+</sc-if>
+
+<!-- review -->
+<sc-if value="{{showReview}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; border-radius: 22px; border: 1px solid #EFE7DA; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{review}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #F4EEE3">
+<span style="font-size: 12px; font-weight: 800; color: #6F685D">{{r.k}}</span>
+<span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="font-size: 14px; font-weight: 800; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.v}}</span><button type="button" onClick="{{r.edit}}" style="border: 0; background: transparent; color: #7A4E00; font-size: 12px; font-weight: 800; padding: 6px">Edit</button></span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6F685D; line-height: 1.5">By registering you agree to Kaamzo's <a href="#terms">Terms of Service &amp; Platform Policies</a>.</p>
+</sc-if>
+
+<button type="submit" disabled="{{nextDisabled}}" style="height: 60px; border: 0; border-radius: 999px; background: {{nextBg}}; color: {{nextFg}}; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 10px">{{nextLabel}}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<span style="text-align: center; font-size: 12px; font-weight: 700; color: #857D70">Press Enter to continue</span>
+</form>
+</sc-if>
+</sc-if>
+
+<!-- DONE -->
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 20px 0">
+<svg width="220" height="120" viewBox="0 0 220 120" aria-hidden="true">
+<circle cx="30" cy="30" r="6" fill="#F5A524"></circle><circle cx="190" cy="24" r="5" fill="#2F6FD6"></circle><rect x="170" y="80" width="12" height="12" rx="3" fill="#D9478E" transform="rotate(20 176 86)"></rect><rect x="34" y="84" width="10" height="10" rx="2" fill="#2E9E57" transform="rotate(-15 39 89)"></rect><path d="M60 16 l6 10 l-12 0 z" fill="#6A5AE0"></path>
+<circle cx="110" cy="60" r="50" fill="#2E9E57"></circle><path d="m88 60 15 15 30-32" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<h1 style="margin: 0; font-size: 38px; line-height: 1.05; letter-spacing: -1px; font-weight: 800">Welcome to Kaamzo, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">{{firstName}}!</span></h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A443A; max-width: 380px">{{doneSub}}</p>
+<a href="{{doneHref}}" style="height: 56px; padding: 0 26px; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-weight: 800; display: flex; align-items: center; text-decoration: none">{{doneCta}} →</a>
+<button onClick="{{restart}}" style="border: 0; background: transparent; color: #7A4E00; font-weight: 800; font-size: 13px">Start again</button>
+</div>
+</sc-if>
+</section>
+</main>
+</div>
+</template>
+<script>
+/* Kaamzo page runtime: renders the {{ }} templates used by the design files.
+   Tiny, dependency-free. Replace with your real framework (React/Next/Vue) when porting. */
+(function () {
+  window.DCLogic = class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState() {} forceUpdate() {}
+  };
+  var FULL = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g, HAS = /\{\{/;
+  var EV = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown' };
+  var BOOL = { disabled: 1, checked: 1, selected: 1, readonly: 1, required: 1, open: 1 };
+  function lit(p) {
+    if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return Number(p); return undefined;
+  }
+  function get(scope, p) {
+    p = p.trim(); var l = lit(p); if (l !== undefined || p === 'null') return l;
+    var parts = p.split('.'), cur = scope;
+    for (var i = 0; i < parts.length; i++) { if (cur == null) return undefined; cur = cur[parts[i]]; }
+    return cur;
+  }
+  function interp(str, scope) { return str.replace(ANY, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); }); }
+  var REFS, VALS;
+  function build(node, scope, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.appendChild(document.createTextNode(HAS.test(c.data) ? interp(c.data, scope) : c.data)); continue; }
+      if (c.nodeType !== 1) continue;
+      var tag = c.localName;
+      if (tag === 'sc-for') {
+        var lm = (c.getAttribute('list') || '').match(FULL), lst = (lm && get(scope, lm[1])) || [], as = c.getAttribute('as') || 'item';
+        for (var i = 0; i < lst.length; i++) { var s = Object.create(scope); s[as] = lst[i]; s.$index = i; build(c, s, out); }
+        continue;
+      }
+      if (tag === 'sc-if') { var m = (c.getAttribute('value') || '').match(FULL); if (m && get(scope, m[1])) build(c, scope, out); continue; }
+      var el = c.cloneNode(false), attrs = Array.prototype.slice.call(el.attributes);
+      for (var k = 0; k < attrs.length; k++) {
+        var n = attrs[k].name, v = attrs[k].value;
+        if (n.indexOf('hint-') === 0) { el.removeAttribute(n); continue; }
+        var fm = v.match(FULL);
+        if (fm) {
+          var val = get(scope, fm[1]);
+          if (n === 'ref') { el.removeAttribute(n); if (typeof val === 'function') REFS.push([val, el]); continue; }
+          if (EV[n]) {
+            el.removeAttribute(n);
+            if (typeof val === 'function') {
+              var evn = EV[n];
+              if (n === 'onchange' && (el.type === 'checkbox' || el.type === 'radio' || el.localName === 'select')) evn = 'change';
+              el.addEventListener(evn, val);
+            }
+            continue;
+          }
+          if (BOOL[n]) { if (val && val !== 'false') { el.setAttribute(n, ''); if (n === 'checked') VALS.push([el, true, 'checked']); } else el.removeAttribute(n); continue; }
+          if (val == null || val === false || typeof val === 'function') { el.removeAttribute(n); continue; }
+          el.setAttribute(n, String(val)); if (n === 'value') VALS.push([el, String(val), 'value']);
+          continue;
+        }
+        if (EV[n]) { el.removeAttribute(n); continue; }
+        if (HAS.test(v)) el.setAttribute(n, interp(v, scope));
+      }
+      build(c, scope, el);
+      out.appendChild(el);
+    }
+  }
+  function pathOf(n, root) { var p = []; while (n && n !== root) { p.unshift(Array.prototype.indexOf.call(n.parentNode.childNodes, n)); n = n.parentNode; } return p; }
+  function nodeAt(p, root) { var n = root; for (var i = 0; i < p.length && n; i++) n = n.childNodes[p[i]]; return n; }
+  window.Kaamzo = {
+    mount: function (Comp, props, tpl, root) {
+      var inst = new Comp(props || {}); if (!inst.state) inst.state = {};
+      function render() {
+        var act = document.activeElement, apath = act && root.contains(act) ? pathOf(act, root) : null, sel = null;
+        var valLen = (act && typeof act.value === 'string') ? act.value.length : 0;
+        try { if (act && act.selectionStart != null) sel = [act.selectionStart, act.selectionEnd]; } catch (e) {}
+        if (!sel && apath) sel = [valLen, valLen];
+        REFS = []; VALS = [];
+        var frag = document.createDocumentFragment();
+        build(tpl.content, inst.renderVals(), frag);
+        root.replaceChildren(frag);
+        VALS.forEach(function (v) { v[0][v[2]] = v[1]; });
+        REFS.forEach(function (r) { r[0](r[1]); });
+        if (apath) { var nd = nodeAt(apath, root); if (nd && nd.focus) { nd.focus(); try { if (sel && sel[0] != null) nd.setSelectionRange(sel[0], sel[1]); } catch (e) { var cv = nd.value; nd.value = ''; nd.value = cv; } } }
+      }
+      inst.setState = function (o, cb) {
+        var prev = Object.assign({}, inst.state);
+        Object.assign(inst.state, typeof o === 'function' ? o(inst.state, inst.props) : o);
+        render(); if (inst.componentDidUpdate) inst.componentDidUpdate(inst.props, prev); if (cb) cb();
+      };
+      inst.forceUpdate = render;
+      render(); if (inst.componentDidMount) inst.componentDidMount();
+      return inst;
+    }
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var tok = window.KaamzoApp ? KaamzoApp.getToken() : '';
+    var u = (tok && window.KaamzoApp) ? KaamzoApp.getUser() : null;
+    var qs = new URLSearchParams(window.location.search);
+    var isGoogleAuthed = !!(tok && u && u.email);
+    var prefill = u ? { name: u.name || '', email: u.email || '', phone: u.phone || '', area: u.area || '', address: u.address || '', upi: u.upi || '', wage: 850, exp: 1 } : { wage: 850, exp: 1 };
+    this.state = {
+      role: 'customer', step: 0, f: prefill, showPw: false, done: false,
+      signInMode: qs.get('mode') === 'login',
+      loginId: '', loginPw: '', authErr: '',
+      authInfo: isGoogleAuthed ? ('Signed in as ' + u.email + ' ✓ — complete your remaining details below.') : (qs.get('complete') === '1' ? 'Please complete all mandatory details below to continue.' : ''),
+      googleAuthed: isGoogleAuthed
+    };
+    this.setCard = (el) => { this.cardEl = el; };
+  }
+  componentDidMount() {
+    var u = window.KaamzoApp ? KaamzoApp.getUser() : null;
+    if (u && u.profileCompleted && KaamzoApp.getToken()) {
+      var next = new URLSearchParams(window.location.search).get('next');
+      if (next && !next.includes('/register')) { window.location.replace(next); return; }
+    }
+  }
+  componentDidUpdate(prevProps, prevState) {
+    var s = this.state;
+    if (prevState.step !== s.step || prevState.role !== s.role || prevState.done !== s.done) {
+      var el = this.cardEl;
+      if (el && el.animate) {
+        var dir = s.step < prevState.step ? -1 : 1;
+        el.animate([{ opacity: 0, transform: 'translateY(' + (28 * dir) + 'px) scale(0.985)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        var inp = el.querySelector('input[type=text], input[type=tel], input[type=email], input[type=password], input[type=number]');
+        if (inp) setTimeout(function () { inp.focus(); }, 60);
+      }
+    }
+  }
+  steps() {
+    if (this.state.role === 'worker') {
+      return this.state.googleAuthed
+        ? ['name', 'phone', 'upi', 'trade', 'wage', 'area', 'aadhaar', 'photo', 'age', 'review']
+        : ['name', 'phone', 'upi', 'trade', 'wage', 'area', 'email', 'login', 'aadhaar', 'photo', 'age', 'review'];
+    }
+    return this.state.googleAuthed
+      ? ['name', 'phone', 'area', 'address', 'upi', 'review']
+      : ['name', 'phone', 'email', 'login', 'area', 'address', 'upi', 'review'];
+  }
+  set(k, v) { var f = Object.assign({}, this.state.f); f[k] = v; this.setState({ f: f }); }
+  valid(key) {
+    var f = this.state.f, d = function (x) { return String(x || '').replace(/\D/g, ''); };
+    switch (key) {
+      case 'name': return (f.name || '').trim().length >= 2;
+      case 'phone': return d(f.phone).length === 10;
+      case 'email': return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((f.email || '').trim());
+      case 'login': return (f.username || '').trim().length >= 3 && (f.password || '').length >= 6;
+      case 'area': return (f.area || '').trim().length >= 2;
+      case 'address': return (f.address || '').trim().length >= 5;
+      case 'upi': return /^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test((f.upi || '').trim());
+      case 'trade': return !!f.trade;
+      case 'wage': return f.wage > 0;
+      case 'aadhaar': return d(f.aadhaar).length === 12;
+      case 'photo': return !!f.photo;
+      case 'age': return Number(f.age) >= 18 && !!f.declare;
+      default: return true;
+    }
+  }
+  renderVals() {
+    var self = this, s = this.state, f = s.f, role = s.role, isW = role === 'worker';
+    var steps = this.steps(), key = steps[s.step], total = steps.length;
+    var first = ((f.name || '').trim().split(/\s+/)[0]) || 'friend';
+    var digits = function (x) { return String(x || '').replace(/\D/g, ''); };
+    var TR = [
+      { name: 'Electrician', icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z', bg: '#FFF0BF', fg: '#6B4600' },
+      { name: 'Plumber', icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', bg: '#DCEBFF', fg: '#123A6B' },
+      { name: 'Carpenter', icon: 'M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9 M17.64 15 22 10.64', bg: '#F6E2D2', fg: '#6B3612' },
+      { name: 'Painter', icon: 'M18 2l4 4-10 10H8v-4L18 2z M8 16l-5 5', bg: '#FBE0EE', fg: '#6B1A45' },
+      { name: 'Mason', icon: 'M3 4h18v16H3z M3 9h18 M3 15h18 M9 4v5 M15 9v6 M9 15v5', bg: '#EDE6DA', fg: '#4A3A24' },
+      { name: 'Tile worker', icon: 'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z', bg: '#DDF2EC', fg: '#11524A' },
+      { name: 'Welder', icon: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 0-3 0-6 0-9z', bg: '#FFE1D2', fg: '#7A2E0E' },
+      { name: 'Loader', icon: 'M1 3h15v13H1z M16 8h4l3 3v5h-7z', bg: '#E3E0FF', fg: '#2E2470' },
+      { name: 'Helper', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', bg: '#E6F1D6', fg: '#2F4A12' }
+    ];
+    var LABEL = { name: 'Name', phone: 'Phone', email: 'Gmail', login: 'Login', area: 'Area', address: 'Address', upi: 'UPI', trade: 'Trade', wage: 'Wage', aadhaar: 'Aadhaar', photo: 'Photo', age: 'Age 18+', review: 'Review' };
+    var Q = {
+      name: { q: 'What’s your', a: 'full name?', sub: isW ? 'Customers will see this on your profile.' : 'So workers know who they are working for.', fields: [{ k: 'name', label: 'Full name', ph: 'e.g. Ravi Kumar', hint: 'Use the name on your Aadhaar.' }] },
+      phone: { q: 'Nice to meet you, ' + first + '!', a: 'Your phone number?', sub: isW ? 'Job alerts and customer calls come here.' : 'Your worker will call this number.', fields: [{ k: 'phone', label: 'Mobile number', ph: '98765 43210', type: 'tel', mode: 'numeric', prefix: '+91', hint: '10 digits. We verify it by SMS.' }] },
+      email: { q: 'Your Gmail for a', a: 'security OTP.', sub: 'We send a 6-digit code to keep your account safe.', fields: [{ k: 'email', label: 'Gmail / email', ph: 'you@gmail.com', type: 'email', tag: 'SECURITY OTP', hint: 'Used for login recovery and receipts.' }] },
+      login: { q: 'Create your', a: 'login.', sub: 'Pick something easy to remember.', fields: [{ k: 'username', label: 'User ID / username', ph: 'e.g. ravi.kumar', hint: 'At least 3 characters.' }, { k: 'password', label: 'Password', ph: 'At least 6 characters', pw: true, hint: 'Never share it, not even with Kaamzo staff.' }] },
+      area: { q: isW ? 'Where do you' : 'Where do you need', a: isW ? 'work?' : 'help?', sub: 'We match within 10 km of this area.', fields: [{ k: 'area', label: isW ? 'Area / city' : 'Area / suburb', ph: 'e.g. Model Town, Ludhiana', hint: 'Or tap the button to use your location.' }], snap: true },
+      address: { q: 'Full delivery or', a: 'site address.', sub: 'So your worker reaches the right gate.', fields: [{ k: 'address', label: 'Full address', ph: 'House no., street, landmark', hint: 'Shared only with the worker you book.' }] },
+      upi: { q: isW ? 'Where should we' : 'UPI ID for', a: isW ? 'send your money?' : 'refunds.', sub: isW ? 'Your 80% share lands here after every job.' : 'Used only if a payment ever needs returning.', fields: [{ k: 'upi', label: 'UPI ID', ph: 'name@okbank', hint: 'PhonePe, GPay and Paytm IDs all work.' }] },
+      trade: { q: 'What work', a: 'do you do?', sub: 'You’ll only see jobs for this trade.' },
+      wage: { q: 'Your rate and', a: 'experience.', sub: 'You can change these any time.' },
+      aadhaar: { q: 'Your Aadhaar', a: 'number.', sub: 'Verified once and stored masked. Required for every worker.', fields: [{ k: 'aadhaar', label: 'Aadhaar number', ph: 'XXXX XXXX XXXX', mode: 'numeric', hint: '12 digits. Customers never see it.' }] },
+      photo: { q: 'A quick', a: 'face photo.', sub: 'Required for every worker, 18+ only.' },
+      age: { q: 'Confirm you’re', a: '18 or older.', sub: 'Kaamzo strictly prohibits child labour.' },
+      review: { q: 'All set,', a: first + '. Check once.', sub: 'Tap Edit to change anything.' }
+    };
+    var cur = Q[key] || Q.name;
+    var fields = (cur.fields || []).map(function (d) {
+      var v = f[d.k] || '';
+      var ok = d.k === 'password' ? v.length >= 6 : d.k === 'username' ? v.trim().length >= 3 : self.valid(key) && v !== '';
+      return {
+        id: 'fld-' + d.k, label: d.label, ph: d.ph, hint: d.hint, tag: d.tag || '', value: v,
+        type: d.pw ? (s.showPw ? 'text' : 'password') : (d.type || 'text'), inputMode: d.mode || 'text',
+        prefix: d.prefix || '', hasPrefix: !!d.prefix, isPw: !!d.pw, ok: ok,
+        border: ok ? '#2E9E57' : '#E9DFCC',
+        onChange: function (e) { self.set(d.k, e.target.value); }
+      };
+    });
+    var canNext = role ? this.valid(key) : false;
+    var go = function (i) { self.setState({ step: i }); };
+    var stepList = steps.map(function (k, i) {
+      var doneK = i < s.step, now = i === s.step;
+      return { label: LABEL[k], mark: doneK ? '✓' : String(i + 1), bg: now ? '#1C1913' : doneK ? '#E3F4E8' : 'rgba(255,255,255,0.7)', fg: now ? '#FBF8F2' : doneK ? '#1D6B36' : '#4A443A', dotBg: now ? '#F5A524' : doneK ? '#2E9E57' : '#EFE7DA', dotFg: now ? '#1C1913' : doneK ? '#FFFFFF' : '#4A443A' };
+    });
+    var maskPhone = digits(f.phone).length ? '+91 ' + digits(f.phone).slice(0, 5) + (digits(f.phone).length > 5 ? ' ' + digits(f.phone).slice(5) : '') : '—';
+    var cardRows = isW
+      ? [{ k: 'PHONE', v: maskPhone }, { k: 'TRADE', v: f.trade || '—' }, { k: 'DAILY RATE', v: '₹' + f.wage + ' · ' + f.exp + ' yrs' }, { k: 'UPI', v: f.upi || '—' }]
+      : [{ k: 'PHONE', v: maskPhone }, { k: 'AREA', v: f.area || '—' }, { k: 'GMAIL', v: f.email || '—' }, { k: 'UPI', v: f.upi || '—' }];
+    cardRows = cardRows.map(function (r) { return Object.assign(r, { bg: isW ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.75)' }); });
+    var review = steps.filter(function (k) { return k !== 'review'; }).map(function (k) {
+      var v = { name: f.name, phone: maskPhone, email: f.email, login: f.username, area: f.area, address: f.address, upi: f.upi, trade: f.trade, wage: '₹' + f.wage + '/day · ' + f.exp + ' yrs', aadhaar: digits(f.aadhaar).length ? 'XXXX XXXX ' + digits(f.aadhaar).slice(8) : '', photo: f.photo ? 'Captured ✓' : '', age: f.age ? f.age + ' yrs · declared' : '' }[k];
+      return { k: LABEL[k], v: v || '—', edit: function () { go(steps.indexOf(k)); } };
+    });
+    var age = Number(f.age);
+    return {
+      cardRef: this.setCard,
+      tagline: !role ? '— watch your Kaamzo ID fill in' : isW ? '— kaam aapke paas aayega' : '— help is 10 km away',
+      cardBg: isW ? '#1C1913' : '#FFFFFF', cardFg: isW ? '#FBF8F2' : '#1C1913', cardBlob: isW ? 'rgba(245,165,36,0.35)' : 'rgba(245,165,36,0.25)',
+      chipBg: isW ? '#F5A524' : '#DCEBFF', chipFg: isW ? '#1C1913' : '#123A6B',
+      roleLabel: !role ? 'NEW MEMBER' : isW ? 'WORKER' : 'CUSTOMER',
+      avatarBg: f.photo ? '#2E9E57' : isW ? '#F5A524' : '#FFF0BF', avatarFg: f.photo ? '#FFFFFF' : '#1C1913',
+      initial: f.photo ? '✓' : ((f.name || '').trim()[0] || '?').toUpperCase(),
+      displayName: (f.name || '').trim() || 'Your name',
+      displaySub: f.area ? f.area : isW ? 'Verified worker · Ludhiana' : 'Customer · Ludhiana',
+      cardRows: cardRows,
+      hasRole: !!role, showRole: !role && !s.done, showStep: !!role && !s.done, done: s.done,
+      stepList: stepList,
+      roleShort: isW ? 'Worker registration' : 'Customer registration',
+      stepNum: s.step + 1, stepTotal: total, pct: Math.round(((s.step + 1) / total) * 100) + '%',
+      q: cur.q, qAccent: cur.a, sub: cur.sub, fields: fields,
+      pwLabel: s.showPw ? 'Hide' : 'Show', togglePw: function () { self.setState({ showPw: !s.showPw }); },
+      showSnap: !!cur.snap, snap: function () { self.set('area', 'Model Town, Ludhiana'); },
+      showTrade: key === 'trade',
+      trades: TR.map(function (t) { var sel = f.trade === t.name; return Object.assign({}, t, { sel: sel ? 'true' : 'false', iconBg: sel ? '#FFFFFF' : t.bg, bg: sel ? t.bg : '#FFFFFF', border: sel ? '#1C1913' : '#EFE7DA', pick: function () { self.set('trade', t.name); } }); }),
+      showWage: key === 'wage', wage: f.wage, exp: f.exp, take: Math.round(f.wage * 0.8),
+      setWage: function (e) { self.set('wage', Number(e.target.value)); },
+      expUp: function () { self.set('exp', Math.min(50, f.exp + 1)); }, expDown: function () { self.set('exp', Math.max(0, f.exp - 1)); },
+      showPhoto: key === 'photo', takePhoto: function () { self.set('photo', true); },
+      photoRing: f.photo ? '#2E9E57' : '#E8C27A', photoBg: f.photo ? '#E3F4E8' : '#FFFFFF', photoFg: f.photo ? '#1D6B36' : '#B08A3A',
+      photoIcon: f.photo ? 'm5 12 5 5 9-10' : 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      photoStatus: f.photo ? 'Photo captured · face check passed' : 'No photo yet', photoStatusColor: f.photo ? '#1D6B36' : '#6B4600',
+      showAge: key === 'age', age: f.age || '', dob: f.dob || '', declare: !!f.declare,
+      ageBorder: f.age && age < 18 ? '#B42318' : '#E9DFCC', ageError: f.age && age < 18 ? 'Minors (under 18) are strictly prohibited.' : '',
+      setAge: function (e) { self.set('age', e.target.value); }, setDob: function (e) { self.set('dob', e.target.value); }, toggleDeclare: function () { self.set('declare', !f.declare); },
+      showReview: key === 'review', review: review,
+      nextDisabled: !canNext, nextBg: key === 'review' ? '#F5A524' : '#1C1913', nextFg: key === 'review' ? '#1C1913' : '#FBF8F2',
+      nextLabel: key === 'review' ? (isW ? 'Complete registration & verify' : 'Complete registration & enter') : 'Continue',
+      showSignInBox: !!s.signInMode,
+      showWizard: !s.signInMode,
+      signInToggleLabel: s.signInMode ? 'New user? Register' : 'Already registered? Sign in',
+      hasAuthErr: !!s.authErr, authErr: s.authErr || '',
+      hasAuthInfo: !!s.authInfo, authInfo: s.authInfo || '',
+      loginId: s.loginId || '', loginPw: s.loginPw || '',
+      setLoginId: function (e) { self.setState({ loginId: e.target.value, authErr: '' }); },
+      setLoginPw: function (e) { self.setState({ loginPw: e.target.value, authErr: '' }); },
+      toggleSignInMode: function () { self.setState({ signInMode: !s.signInMode, authErr: '' }); },
+      googleSignIn: async function () {
+        try {
+          self.setState({ authErr: '', authInfo: 'Connecting to Google...' });
+          var data = await KaamzoApp.signInWithGoogle('customer');
+          if (data.profileCompleted) {
+            var next = new URLSearchParams(window.location.search).get('next');
+            window.location.replace(next && !next.includes('/register') ? next : '../customer/index.html');
+            return;
+          }
+          var u = data.user || {};
+          var merged = Object.assign({}, s.f, { name: u.name || s.f.name || '', email: u.email || s.f.email || '' });
+          self.setState({ googleAuthed: true, signInMode: false, step: 0, f: merged, authInfo: 'Google verified! Please complete all mandatory details below.' });
+        } catch (err) {
+          self.setState({ authErr: err.message || 'Google sign-in failed.', authInfo: '' });
+        }
+      },
+      submitLogin: async function (e) {
+        e.preventDefault();
+        try {
+          self.setState({ authErr: '' });
+          var data = await KaamzoApp.api('/api/auth/login', { method: 'POST', body: { identifier: s.loginId, password: s.loginPw } });
+          KaamzoApp.setSession(data.token, data.user);
+          if (data.user.role === 'admin') { window.location.replace('../admin/index.html'); return; }
+          if (!data.profileCompleted) {
+            var u = data.user || {};
+            self.setState({ signInMode: false, googleAuthed: true, step: 0, f: Object.assign({}, s.f, { name: u.name || '', email: u.email || '' }), authInfo: 'Please complete your mandatory profile details.' });
+            return;
+          }
+          var next = new URLSearchParams(window.location.search).get('next');
+          window.location.replace(next && !next.includes('/register') ? next : '../customer/index.html');
+        } catch (err) {
+          self.setState({ authErr: err.message || 'Invalid credentials.' });
+        }
+      },
+      submit: async function (e) {
+        e.preventDefault();
+        if (!self.valid(key)) return;
+        if (s.step >= total - 1) {
+          try {
+            self.setState({ authErr: '' });
+            var payload = Object.assign({}, s.f, { role: 'customer' });
+            var data = await KaamzoApp.api('/api/auth/register', { method: 'POST', body: payload });
+            KaamzoApp.setSession(data.token, data.user);
+            self.setState({ done: true });
+          } catch (err) {
+            self.setState({ authErr: err.message || 'Registration failed.' });
+          }
+        } else {
+          go(s.step + 1);
+        }
+      },
+      back: function () { if (s.step === 0) window.location.href = '../index.html'; else go(s.step - 1); },
+      pickCustomer: function () { self.setState({ role: 'customer', step: 0 }); },
+      pickWorker: function () { self.setState({ role: 'worker', step: 0 }); },
+      firstName: first,
+      doneSub: isW ? 'We’re verifying your Aadhaar and photo. You’ll start getting jobs within 10 km as soon as it’s done.' : 'Your account is ready. Find verified workers near you and pay safely through escrow.',
+      doneHref: isW ? '../worker/index.html' : '../customer/index.html', doneCta: isW ? 'Go to my jobs' : 'Find workers',
+      restart: function () { self.setState({ role: 'customer', step: 0, f: { wage: 850, exp: 1 }, done: false, showPw: false }); }
+    };
+  }
+}
+Kaamzo.mount(Component, {}, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "kaamzo-customer",
+  "version": "1.0.0",
+  "description": "Kaamzo Customer Site & Customer Admin Dashboard",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

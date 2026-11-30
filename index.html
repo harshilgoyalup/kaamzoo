@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaamzo · Hire Verified Local Workers (Kaam ho jayega)</title>
+<meta name="description" content="Book Aadhaar and face-ID verified electricians, plumbers, painters, carpenters, and masons within 10 km on Kaamzo. 100% UPI escrow protection.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kaamzo.site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaamzo">
+<meta property="og:title" content="Kaamzo · Hire Verified Local Workers">
+<meta property="og:description" content="Aadhaar-verified local workers within 10 km with 100% UPI escrow.">
+<meta property="og:url" content="https://kaamzo.site/">
+<!-- Kaamzo redesign · Home page -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Caveat:wght@600&amp;family=Noto+Sans+Devanagari:wght@500;600&amp;display=swap">
+<script src="assets/kaamzo-config.js"></script>
+<script src="assets/kaamzo-app.js"></script>
+<script>if(window.KaamzoApp) KaamzoApp.checkAdminHost();</script>
+<style>
+body{margin:0;background:#FBF8F2}
+*{box-sizing:border-box}
+a{color:#7A4E00}a:hover{color:#5A3900}
+input::placeholder{color:#6F685D}
+.float{position:absolute}
+@media (max-width: 1240px){.float{display:none}}
+@media (max-width: 900px){.navlinks{display:none !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1C1913; background: #FBF8F2; min-height: 100vh; overflow-x: hidden">
+
+<!-- ============ HERO SCENE ============ -->
+<section id="top" style="position: relative; min-height: 900px; overflow: hidden; background: linear-gradient(180deg, #B9D3E8 0%, #D9E3EA 30%, #F6E2CF 58%, #F7C79C 72%, #F3B47C 100%)">
+
+<!-- painter & mason at work (shared art: WorkScene.dc.html) -->
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 520px"><div style="position: relative; width: 100%; height: 520px; overflow: hidden">
+<svg role="img" aria-label="A painter on a ladder rolling marigold paint onto a wall while a mason in a hard hat lays bricks beside bamboo scaffolding, with a city skyline behind" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%">
+<defs>
+<pattern id="rbrick" x="0" y="0" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#D9C7AE"></rect><rect x="1.5" y="1.5" width="41" height="8.5" rx="2" fill="#C9744C"></rect><rect x="-20.5" y="12.5" width="41" height="8.5" rx="2" fill="#BE6A43"></rect><rect x="23.5" y="12.5" width="41" height="8.5" rx="2" fill="#C66F47"></rect></pattern>
+<linearGradient id="rpaint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3AE4E"></stop><stop offset="1" stop-color="#F9C979"></stop></linearGradient>
+<linearGradient id="rplaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5EBDD"></stop><stop offset="1" stop-color="#E6D5BE"></stop></linearGradient>
+<linearGradient id="rfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C3A5"></stop><stop offset="1" stop-color="#BFA585"></stop></linearGradient>
+<linearGradient id="rshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3A20" stop-opacity="0"></stop><stop offset="1" stop-color="#5A3A20" stop-opacity="0.2"></stop></linearGradient>
+<radialGradient id="rsun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE3A8" stop-opacity="0.95"></stop><stop offset="1" stop-color="#FFD08A" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="rlight" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity="0.35"></stop><stop offset="0.6" stop-color="#FFD9A0" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="rwin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE2F1"></stop><stop offset="1" stop-color="#9FC1E0"></stop></linearGradient>
+<filter id="rgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<circle cx="1180" cy="150" r="190" fill="url(#rsun)"></circle>
+<circle cx="1180" cy="150" r="42" fill="#FFDB8E" opacity="0.9"></circle>
+<path d="M0 200 L0 113 L64 113 L64 144 L138 144 L138 155 L200 155 L200 143 L255 143 L255 96 L320 96 L320 109 L383 109 L383 157 L474 157 L474 98 L553 98 L553 111 L632 111 L632 87 L713 87 L713 109 L775 109 L775 98 L830 98 L830 158 L894 158 L894 126 L988 126 L988 108 L1071 108 L1071 112 L1151 112 L1151 146 L1247 146 L1247 127 L1339 127 L1339 152 L1395 152 L1395 81 L1469 81 L1440 200 Z" fill="#D8C9D2" opacity="0.75"></path>
+<g fill="#F3E3D0" opacity="0.7"><rect x="782" y="123" width="6" height="8"></rect><rect x="1363" y="117" width="6" height="8"></rect><rect x="703" y="140" width="6" height="8"></rect><rect x="186" y="173" width="6" height="8"></rect><rect x="1340" y="176" width="6" height="8"></rect><rect x="435" y="184" width="6" height="8"></rect><rect x="301" y="187" width="6" height="8"></rect><rect x="141" y="179" width="6" height="8"></rect><rect x="86" y="172" width="6" height="8"></rect><rect x="407" y="128" width="6" height="8"></rect><rect x="1195" y="168" width="6" height="8"></rect><rect x="1206" y="166" width="6" height="8"></rect><rect x="595" y="181" width="6" height="8"></rect><rect x="740" y="164" width="6" height="8"></rect><rect x="286" y="130" width="6" height="8"></rect><rect x="1241" y="122" width="6" height="8"></rect><rect x="1099" y="150" width="6" height="8"></rect><rect x="741" y="173" width="6" height="8"></rect><rect x="1041" y="189" width="6" height="8"></rect><rect x="414" y="149" width="6" height="8"></rect><rect x="317" y="155" width="6" height="8"></rect><rect x="1092" y="146" width="6" height="8"></rect><rect x="1054" y="119" width="6" height="8"></rect><rect x="1049" y="179" width="6" height="8"></rect><rect x="460" y="154" width="6" height="8"></rect><rect x="509" y="111" width="6" height="8"></rect><rect x="615" y="153" width="6" height="8"></rect><rect x="460" y="144" width="6" height="8"></rect><rect x="78" y="164" width="6" height="8"></rect><rect x="531" y="158" width="6" height="8"></rect><rect x="621" y="163" width="6" height="8"></rect><rect x="368" y="160" width="6" height="8"></rect><rect x="248" y="131" width="6" height="8"></rect><rect x="1368" y="113" width="6" height="8"></rect><rect x="423" y="130" width="6" height="8"></rect><rect x="624" y="124" width="6" height="8"></rect><rect x="37" y="158" width="6" height="8"></rect><rect x="710" y="131" width="6" height="8"></rect><rect x="1175" y="165" width="6" height="8"></rect><rect x="484" y="127" width="6" height="8"></rect></g>
+<g stroke="#B7A3AE" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1330 200 V40"></path><path d="M1240 46 H1420"></path><path d="M1330 40 L1250 46 M1330 40 L1410 46"></path><path d="M1270 46 V86"></path></g><rect x="1260" y="86" width="20" height="12" fill="#B7A3AE"></rect>
+<g fill="none" stroke="#5B4A48" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0; 60 -10; 0 0" dur="16s" repeatCount="indefinite"></animateTransform><path d="M520 60 q7 -8 14 0 q7 -8 14 0"></path><path d="M556 44 q7 -8 14 0 q7 -8 14 0"></path><path d="M590 70 q7 -8 14 0 q7 -8 14 0"></path><path d="M980 40 q7 -8 14 0 q7 -8 14 0"></path><path d="M1010 58 q7 -8 14 0 q7 -8 14 0"></path></g>
+<g transform="translate(0 100)">
+<g stroke="#C9A46A" stroke-width="9" stroke-linecap="round"><path d="M985 60 V380"></path><path d="M1135 50 V380"></path><path d="M1060 40 V180"></path><path d="M970 110 H1150"></path><path d="M975 70 L1145 160" stroke-width="6"></path></g>
+<g fill="#8C6A3A"><rect x="978" y="105" width="14" height="10" rx="3"></rect><rect x="1128" y="105" width="14" height="10" rx="3"></rect><rect x="1053" y="105" width="14" height="10" rx="3"></rect></g>
+<rect x="960" y="128" width="200" height="12" rx="3" fill="#A8834F"></rect>
+<path d="M0 70 H880 V380 H0 Z" fill="url(#rplaster)"></path>
+<path d="M0 70 H380 C 392 110, 372 150, 390 190 C 404 230, 380 270, 396 310 C 404 340, 388 362, 394 380 H0 Z" fill="url(#rpaint)"></path>
+<g stroke="#EFA03E" stroke-width="12" opacity="0.28" stroke-linecap="round"><path d="M28 82 V370"></path><path d="M72 82 V370"></path><path d="M116 82 V370"></path><path d="M160 82 V370"></path><path d="M204 82 V370"></path><path d="M248 82 V370"></path><path d="M292 82 V370"></path><path d="M336 82 V370"></path></g>
+<g stroke="#FFE0A8" stroke-width="4" opacity="0.5" stroke-linecap="round"><path d="M38 90 V360"></path><path d="M126 90 V360"></path><path d="M214 90 V360"></path><path d="M302 90 V360"></path></g>
+<g fill="#F3AE4E"><path d="M392 150 q4 0 4 6 v18 a4 4 0 0 1-8 0 v-18 q0-6 4-6 z"></path><path d="M386 250 q4 0 4 6 v26 a4 4 0 0 1-8 0 v-26 q0-6 4-6 z"></path><path d="M398 300 q4 0 4 6 v12 a4 4 0 0 1-8 0 v-12 q0-6 4-6 z"></path></g>
+<rect x="0" y="60" width="892" height="12" rx="2" fill="#C8B293"></rect>
+<g><rect x="552" y="112" width="186" height="166" rx="8" fill="#C8B293"></rect><rect x="560" y="120" width="170" height="150" rx="6" fill="url(#rwin)"></rect><path d="M575 135 L615 135 L575 175 Z" fill="#FFFFFF" opacity="0.4"></path><path d="M645 120 V270 M560 195 H730" stroke="#F5EBDD" stroke-width="8"></path><rect x="548" y="268" width="194" height="12" rx="3" fill="#B9A07E"></rect><path d="M676 268 l6 -24 h22 l6 24 z" fill="#B5643E"></path><g fill="#5E7A3A"><ellipse cx="684" cy="236" rx="8" ry="16" transform="rotate(-25 684 236)"></ellipse><ellipse cx="700" cy="232" rx="8" ry="18" transform="rotate(20 700 232)"></ellipse><ellipse cx="692" cy="226" rx="7" ry="18"></ellipse></g></g>
+<path d="M800 72 V140" stroke="#5B4A48" stroke-width="2"></path><circle cx="800" cy="150" r="30" fill="#FFE3A0" opacity="0.35"></circle><circle cx="800" cy="148" r="11" fill="#FFE7B0"></circle><rect x="795" y="134" width="10" height="8" fill="#5B4A48"></rect>
+<path d="M880 380 V180 H1000 V200 H1000 V248 H1120 V178 H1440 V380 Z" fill="url(#rbrick)"></path>
+<path d="M880 380 V180 H1000 V248 H1120 V178 H1440 V380 Z" fill="url(#rshade)"></path>
+<g><rect x="1150" y="166" width="150" height="12" rx="3" fill="#2E9E57"></rect><rect x="1215" y="168" width="22" height="8" rx="3" fill="#DDF5E5"></rect><circle cx="1226" cy="172" r="2.5" fill="#2E9E57"></circle></g>
+<path d="M880 172 L1440 170" stroke="#E5484D" stroke-width="1.5" opacity="0.8"></path>
+<g><path d="M1352 178 h18 l-2 -26 h-14 z" fill="#FFFFFF" opacity="0.75"></path><path d="M1353 170 h16 l-1 -12 h-14 z" fill="#C98A4E"></path><g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"><path d="M1358 146 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="0.15;0.7;0.15" dur="3s" repeatCount="indefinite"></animate></path><path d="M1366 148 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="0.6;0.15;0.6" dur="3s" repeatCount="indefinite"></animate></path></g><path d="M1390 178 h34 v-22 a17 14 0 0 0 -34 0 z" fill="#8A97A6"></path><path d="M1424 162 l12 -8" stroke="#8A97A6" stroke-width="5" stroke-linecap="round"></path><rect x="1400" y="138" width="14" height="6" rx="2" fill="#6B7684"></rect></g>
+<rect x="0" y="378" width="1440" height="44" fill="url(#rfloor)"></rect>
+<rect x="0" y="378" width="1440" height="6" fill="#5A3A20" opacity="0.12"></rect>
+<path d="M120 384 Q 300 376 560 386 L 580 422 L 100 422 Z" fill="#F4EEE3"></path><path d="M180 396 Q 300 392 420 400" stroke="#E6DCCB" stroke-width="3" fill="none"></path>
+<g fill="#F3AE4E"><circle cx="271" cy="410" r="4"></circle><circle cx="216" cy="403" r="4"></circle><circle cx="392" cy="412" r="4"></circle><circle cx="183" cy="411" r="2"></circle><circle cx="390" cy="400" r="4"></circle><circle cx="269" cy="398" r="4"></circle><circle cx="390" cy="409" r="4"></circle><circle cx="393" cy="404" r="4"></circle><circle cx="227" cy="399" r="4"></circle><circle cx="227" cy="408" r="3"></circle><circle cx="529" cy="392" r="4"></circle><circle cx="182" cy="397" r="4"></circle><circle cx="171" cy="401" r="2"></circle><circle cx="287" cy="407" r="4"></circle></g>
+<g fill="#5A3A20" opacity="0.18"><ellipse cx="475" cy="404" rx="70" ry="6"></ellipse><ellipse cx="222" cy="406" rx="34" ry="5"></ellipse></g>
+<g stroke="#B07A4A" stroke-width="8" stroke-linecap="round"><path d="M430 400 L470 236"></path><path d="M520 400 L482 236"></path></g>
+<g stroke="#B07A4A" stroke-width="6"><path d="M438 366 H512"></path><path d="M446 330 H504"></path><path d="M454 296 H496"></path></g>
+<path d="M450 236 L452 266 Q454 280 456 294 L472 294 Q472 276 474 262 L476 244 Z" fill="#7E99BF"></path>
+<path d="M476 244 L480 264 Q482 280 482 294 L498 294 Q500 276 500 262 L502 236 Z" fill="#7E99BF"></path>
+<path d="M462 268 l8 0 M488 268 l8 0" stroke="#5E7AA3" stroke-width="2" stroke-linecap="round"></path>
+<path d="M450 292 h24 q6 0 6 6 v2 h-30 z M478 292 h24 q6 0 6 6 v2 h-30 z" fill="#3A3A44"></path>
+<path d="M446 184 Q446 168 462 165 L490 165 Q506 168 506 184 L503 240 Q476 247 449 240 Z" fill="#E3EAE6"></path>
+<path d="M462 165 L476 178 L490 165" fill="none" stroke="#C9D4DC" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M454 196 H498 L502 240 Q476 247 450 240 Z" fill="#7E99BF"></path>
+<path d="M452 170 L458 198 M500 170 L494 198" stroke="#7E99BF" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="458" cy="199" r="3" fill="#E3EAE6"></circle><circle cx="494" cy="199" r="3" fill="#E3EAE6"></circle>
+<rect x="463" y="205" width="26" height="20" rx="3" fill="none" stroke="#5E7AA3" stroke-width="2.5"></rect>
+<path d="M451 232 Q476 238 501 232" stroke="#5E7AA3" stroke-width="2.5" fill="none"></path>
+<g fill="#F3AE4E"><circle cx="456" cy="228" r="3.5"></circle><circle cx="494" cy="236" r="3"></circle><circle cx="482" cy="212" r="2.5"></circle><circle cx="470" cy="262" r="3"></circle></g>
+<path d="M500 178 Q510 190 510 206" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path>
+<path d="M510 206 L514 222" stroke="#F1C7A3" stroke-width="11" stroke-linecap="round"></path>
+<rect x="503" y="222" width="24" height="26" rx="4" fill="#E89A5A"></rect><rect x="503" y="222" width="24" height="7" fill="#F3AE4E"></rect><path d="M505 222 q10 -10 20 0" fill="none" stroke="#5B6470" stroke-width="2.5"></path>
+<ellipse cx="514" cy="224" rx="7" ry="6" fill="#F1C7A3"></ellipse>
+<g><animateTransform attributeName="transform" type="rotate" values="0 452 176; -7 452 176; 3 452 176; 0 452 176" dur="2.6s" repeatCount="indefinite"></animateTransform><path d="M420 130 L372 92" stroke="#6B6B74" stroke-width="6" stroke-linecap="round"></path><g transform="rotate(-40 366 86)"><rect x="340" y="78" width="54" height="18" rx="9" fill="#F3AE4E"></rect><rect x="340" y="78" width="54" height="6" rx="3" fill="#FBD596"></rect></g><path d="M452 176 Q440 166 434 152" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path><path d="M434 152 L423 134" stroke="#F1C7A3" stroke-width="11" stroke-linecap="round"></path><ellipse cx="420" cy="129" rx="7.5" ry="7" fill="#F1C7A3"></ellipse><path d="M414 126 q6 -3 12 2" stroke="#E2B08A" stroke-width="2" fill="none"></path></g>
+<path d="M469 150 h14 v17 q-7 4 -14 0 z" fill="#E9B592"></path>
+<circle cx="476" cy="136" r="25" fill="#F1C7A3"></circle>
+<path d="M451 134 q2 -22 25 -24 q23 2 25 24 q-6 -10 -16 -10 q-4 6 -12 6 q-10 0 -22 4 z" fill="#4A2E22"></path>
+<path d="M448 124 q28 -30 56 0 l-4 6 q-24 -18 -48 0 z" fill="#EEF2F4"></path><rect x="447" y="120" width="58" height="8" rx="4" fill="#C9D4DC"></rect>
+<circle cx="451" cy="139" r="5" fill="#E9B592"></circle><circle cx="501" cy="139" r="5" fill="#E9B592"></circle>
+<ellipse cx="467" cy="139" rx="2.6" ry="3.4" fill="#2B2420"></ellipse><ellipse cx="485" cy="139" rx="2.6" ry="3.4" fill="#2B2420"></ellipse>
+<circle cx="459" cy="148" r="7" fill="#F2938A" opacity="0.6"></circle><circle cx="493" cy="148" r="7" fill="#F2938A" opacity="0.6"></circle>
+<path d="M470 150 q6 6 12 0 z" fill="#B5473F"></path>
+<path d="M300 392 h70 l10 14 h-90 z" fill="#C9CED6"></path><path d="M306 394 h58 l5 7 h-68 z" fill="#F3AE4E"></path>
+<g><path d="M200 360 h44 l-4 44 h-36 z" fill="#FFFFFF"></path><rect x="198" y="356" width="48" height="8" rx="3" fill="#E9DFCC"></rect><path d="M204 374 h36" stroke="#F3AE4E" stroke-width="12"></path><path d="M200 358 q22 -26 44 0" fill="none" stroke="#5B6470" stroke-width="3"></path><path d="M212 364 v16" stroke="#F3AE4E" stroke-width="4" stroke-linecap="round"></path></g>
+<g><rect x="610" y="370" width="54" height="34" rx="6" fill="#B5643E"></rect><circle cx="626" cy="388" r="9" fill="#5B3A2A"></circle><rect x="640" y="380" width="18" height="4" rx="2" fill="#F5EBDD"></rect><rect x="640" y="390" width="18" height="4" rx="2" fill="#F5EBDD"></rect><path d="M650 370 l14 -22" stroke="#5B4A48" stroke-width="2.5"></path></g>
+<g fill="none" stroke="#5B4A48" stroke-width="2" stroke-linecap="round"><path d="M674 362 q6 -6 0 -12"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"></animate></path><path d="M682 366 q10 -10 0 -20"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite"></animate></path></g>
+<path d="M1032 186 Q1032 170 1050 167 L1082 167 Q1100 170 1100 186 L1098 252 H1034 Z" fill="#E3EAE6"></path>
+<path d="M1050 167 L1066 181 L1082 167" fill="none" stroke="#C9D4DC" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M1040 198 H1092 L1094 252 H1038 Z" fill="#7E99BF"></path>
+<path d="M1042 172 L1048 200 M1090 172 L1084 200" stroke="#7E99BF" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="1048" cy="201" r="3" fill="#E3EAE6"></circle><circle cx="1084" cy="201" r="3" fill="#E3EAE6"></circle>
+<rect x="1053" y="208" width="26" height="20" rx="3" fill="none" stroke="#5E7AA3" stroke-width="2.5"></rect>
+<path d="M1060 208 v-6" stroke="#E5484D" stroke-width="3" stroke-linecap="round"></path>
+<path d="M1094 180 Q1106 194 1106 210" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path>
+<path d="M1106 210 L1104 228" stroke="#D9A27A" stroke-width="11" stroke-linecap="round"></path>
+<ellipse cx="1104" cy="233" rx="8" ry="7" fill="#E0B341"></ellipse>
+<g><animateTransform attributeName="transform" type="rotate" values="0 1040 182; 7 1040 182; 0 1040 182" dur="1.4s" repeatCount="indefinite"></animateTransform><path d="M1040 182 Q1028 194 1028 212" stroke="#E3EAE6" stroke-width="16" stroke-linecap="round" fill="none"></path><path d="M1028 212 L1024 228" stroke="#D9A27A" stroke-width="11" stroke-linecap="round"></path><ellipse cx="1023" cy="232" rx="8" ry="7" fill="#E0B341"></ellipse><path d="M1018 236 l-4 8 M1014 244 l-22 6 l8 -14 z" stroke="#5B6470" stroke-width="3" fill="#9AA3AD" stroke-linejoin="round"></path></g>
+<path d="M1059 152 h14 v17 q-7 4 -14 0 z" fill="#CB9068"></path>
+<circle cx="1066" cy="138" r="25" fill="#D9A27A"></circle>
+<path d="M1043 140 q0 -16 10 -20 h26 q10 4 10 20 q-6 -8 -14 -8 h-18 q-8 0 -14 8 z" fill="#3A2418"></path>
+<path d="M1038 128 a28 26 0 0 1 56 0 Z" fill="#E8C15A"></path><rect x="1034" y="125" width="64" height="8" rx="4" fill="#D4A93E"></rect><path d="M1066 103 V126" stroke="#D4A93E" stroke-width="5"></path>
+<path d="M1043 136 q-2 18 6 22 M1089 136 q2 18 -6 22" stroke="#B88A30" stroke-width="2" fill="none"></path>
+<circle cx="1041" cy="142" r="5" fill="#CB9068"></circle><circle cx="1091" cy="142" r="5" fill="#CB9068"></circle>
+<ellipse cx="1057" cy="142" rx="2.6" ry="3.4" fill="#2B2420"></ellipse><ellipse cx="1075" cy="142" rx="2.6" ry="3.4" fill="#2B2420"></ellipse>
+<path d="M1053 135 q4 -3 8 0 M1071 135 q4 -3 8 0" stroke="#3A2418" stroke-width="2" fill="none" stroke-linecap="round"></path>
+<circle cx="1049" cy="151" r="7" fill="#F2938A" opacity="0.55"></circle><circle cx="1083" cy="151" r="7" fill="#F2938A" opacity="0.55"></circle>
+<path d="M1059 151 q7 7 14 0" fill="none" stroke="#3A2418" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M1000 380 V248 H1120 V380 Z" fill="url(#rbrick)"></path><path d="M1000 380 V248 H1120 V380 Z" fill="url(#rshade)"></path>
+<path d="M1002 246 h46" stroke="#9E9488" stroke-width="5" stroke-linecap="round"></path><rect x="1004" y="228" width="40" height="16" rx="3" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect>
+<ellipse cx="1310" cy="388" rx="90" ry="7" fill="#5A3A20" opacity="0.22"></ellipse>
+<g><rect x="1230" y="370" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1276" y="370" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1322" y="370" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1252" y="356" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1298" y="356" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1344" y="356" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1230" y="342" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1276" y="342" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1322" y="342" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1252" y="328" width="42" height="13" rx="2" fill="#E09A6E" stroke="#8C4A2E" stroke-width="2"></rect><rect x="1298" y="328" width="42" height="13" rx="2" fill="#D98A60" stroke="#8C4A2E" stroke-width="2"></rect></g>
+<g><ellipse cx="1170" cy="406" rx="52" ry="14" fill="#2B2420"></ellipse><ellipse cx="1170" cy="400" rx="46" ry="10" fill="#9E9488"></ellipse><path d="M1190 396 l34 -26" stroke="#7A4E2E" stroke-width="5" stroke-linecap="round"></path></g>
+</g>
+<rect width="1440" height="520" fill="url(#rlight)"></rect>
+<rect width="1440" height="520" filter="url(#rgrain)" opacity="0.09"></rect>
+
+</svg>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 340px; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(251,248,242,0) 0%, rgba(251,248,242,0.06) 15%, rgba(251,248,242,0.2) 32%, rgba(251,248,242,0.45) 50%, rgba(251,248,242,0.72) 68%, rgba(251,248,242,0.92) 84%, #FBF8F2 100%)"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 40px; width: 1200px; height: 640px; margin-left: -600px; background: radial-gradient(ellipse at center, rgba(251,246,238,0.85) 0%, rgba(251,246,238,0.55) 40%, rgba(251,246,238,0) 70%)"></div>
+
+<!-- old landscape, hidden -->
+<svg aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="none" style="display: none">
+<defs>
+<linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7B3C9"></stop><stop offset="1" stop-color="#E6C3AE"></stop></linearGradient>
+<linearGradient id="midHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9BE72"></stop><stop offset="1" stop-color="#7F9C48"></stop></linearGradient>
+<linearGradient id="mustard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D24E"></stop><stop offset="1" stop-color="#D9A928"></stop></linearGradient>
+<linearGradient id="nearHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A9A3E"></stop><stop offset="1" stop-color="#3F5E22"></stop></linearGradient>
+</defs>
+<path d="M0 250 C 160 170, 300 210, 430 180 C 560 150, 650 230, 780 200 C 920 165, 1040 120, 1180 170 C 1290 205, 1370 180, 1440 160 L1440 520 L0 520 Z" fill="url(#farHill)" opacity="0.85"></path>
+<path d="M0 320 C 180 250, 340 300, 520 270 C 700 240, 820 300, 1000 285 C 1180 270, 1300 230, 1440 255 L1440 520 L0 520 Z" fill="url(#midHill)"></path>
+<!-- tree line + kothi -->
+<g fill="#5B7A2E">
+<circle cx="280" cy="268" r="20"></circle><circle cx="305" cy="262" r="16"></circle><circle cx="1110" cy="258" r="22"></circle><circle cx="1138" cy="266" r="15"></circle><circle cx="860" cy="282" r="12"></circle>
+</g>
+<g>
+<rect x="1180" y="262" width="54" height="30" fill="#F4E8D8"></rect>
+<path d="M1174 264 L1207 244 L1240 264 Z" fill="#B5643E"></path>
+<rect x="1200" y="275" width="11" height="17" fill="#8A5A3A"></rect>
+</g>
+<path d="M0 380 C 220 330, 420 360, 640 345 C 860 330, 1060 370, 1260 350 C 1350 342, 1400 345, 1440 350 L1440 520 L0 520 Z" fill="url(#mustard)"></path>
+<path d="M0 440 C 260 400, 520 430, 760 418 C 1000 405, 1220 440, 1440 420 L1440 520 L0 520 Z" fill="url(#nearHill)"></path>
+<sc-for list="{{flowers}}" as="f" hint-placeholder-count="0">
+<circle cx="{{f.x}}" cy="{{f.y}}" r="{{f.r}}" fill="{{f.c}}"></circle>
+</sc-for>
+</svg>
+
+<!-- floating glass nav -->
+<header style="position: relative; z-index: 10; display: flex; justify-content: center; padding: 22px 16px 0">
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(255,255,255,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 8px 30px rgba(80,60,30,0.10)">
+<a href="#top" style="text-decoration: none; color: #1C1913; font-weight: 800; font-size: 20px; letter-spacing: -0.4px; margin-right: 14px">kaamzo<span style="color: #E8930C">.</span></a>
+<div class="navlinks" style="display: flex; gap: 2px">
+<a href="#services" style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #3D3830; text-decoration: none">Services</a>
+<a href="#how" style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #3D3830; text-decoration: none">How it works</a>
+<button style="padding: 10px 14px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; color: #3D3830; cursor: pointer" aria-label="Switch language to Hindi">EN · <span style="font-family: 'Noto Sans Devanagari', sans-serif">हिं</span></button>
+</div>
+<a href="register/index.html" style="padding: 11px 20px; border-radius: 999px; background: #1C1913; color: #FBF8F2; font-size: 14px; font-weight: 700; text-decoration: none">Sign in / Register</a>
+</nav>
+</header>
+
+<!-- hero copy -->
+<div style="position: relative; z-index: 5; max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.9); font-size: 13px; font-weight: 700; color: #3D3830">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #2E9E57"></span>
+Now live in Ludhiana
+</span>
+<h1 style="margin: 0; font-size: clamp(52px, 8.4vw, 116px); line-height: 0.95; letter-spacing: -3px; font-weight: 800; max-width: 1000px">Kaam <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -1px">ho jayega.</span></h1>
+<p style="margin: 0; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: #3D3830; max-width: 560px">Trusted plumbers, electricians and painters from your own neighbourhood. Pay only when the job is done.</p>
+
+<form action="customer/index.html" method="get" style="margin-top: 10px; width: 100%; max-width: 620px; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 18px 50px rgba(110,70,20,0.16)">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What work do you need done?</label>
+<div style="flex: 1 1 240px; display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 52px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F685D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="q" name="q" type="text" placeholder="Leaking tap, fan repair, wall painting…" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; background: transparent; color: #1C1913">
+</div>
+<button type="submit" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #1C1913; color: #FBF8F2; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px">Find a worker
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+</div>
+
+<!-- floating: worker card (left) -->
+<div class="float" style="left: 3%; top: 560px; z-index: 6; width: 268px; padding: 16px; border-radius: 20px; background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 16px 40px rgba(80,60,30,0.12); transform: rotate(-3deg); display: flex; flex-direction: column; gap: 10px; text-align: left">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #FFE08A; color: #6B4600; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; color: #1D6B36; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2E9E57"></span>Available now</span><span style="font-weight: 800; font-size: 15px">Electrician</span></span>
+</div>
+<span style="font-size: 13px; line-height: 1.45; color: #3D3830">Wiring, fans, switchboards and appliances.</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A443A">Aadhaar verified · ₹850/day · within 10 km</span>
+</div>
+
+<!-- floating: escrow card (right) -->
+<div class="float" style="right: 3%; top: 530px; z-index: 6; width: 250px; padding: 16px; border-radius: 20px; background: rgba(28,25,19,0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FBF8F2; box-shadow: 0 16px 40px rgba(40,25,5,0.25); transform: rotate(3deg); display: flex; flex-direction: column; gap: 10px; text-align: left">
+<span style="font-size: 12px; font-weight: 700; color: #F3C969; letter-spacing: 0.6px">PAYMENT IN ESCROW</span>
+<span style="font-weight: 800; font-size: 15px; line-height: 1.35">Released to the worker only with your OTP</span>
+<div style="display: flex; gap: 8px" aria-hidden="true">
+<span style="flex: 1; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800">•</span>
+<span style="flex: 1; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800">•</span>
+<span style="flex: 1; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800">•</span>
+<span style="flex: 1; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800">•</span>
+</div>
+</div>
+
+<!-- floating stickers -->
+<span class="float" style="left: 7%; top: 420px; z-index: 6; transform: rotate(-8deg); display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border-radius: 12px; background: #DCEBFF; color: #123A6B; font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px rgba(20,50,100,0.15)">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #2F6FD6; color: #FFFFFF; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span>Plumber</span>
+<span class="float" style="left: 6%; top: 150px; z-index: 6; transform: rotate(7deg); display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border-radius: 12px; background: #FBE0EE; color: #6B1A45; font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px rgba(100,20,60,0.15)">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #D9478E; color: #FFFFFF; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4-10 10H8v-4L18 2z M8 16l-5 5"></path></svg></span>Painter</span>
+<span class="float" style="right: 7%; top: 400px; z-index: 6; transform: rotate(-5deg); display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border-radius: 12px; background: #E3E0FF; color: #2E2470; font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px rgba(40,30,110,0.15)">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #6A5AE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9 M17.64 15 22 10.64"></path></svg></span>Carpenter</span>
+
+<!-- doodles -->
+<svg class="float" aria-hidden="true" width="90" height="40" viewBox="0 0 90 40" style="right: 8%; top: 170px; z-index: 4"><path d="M4 30 C 14 6, 24 6, 30 24 S 46 40, 52 18 S 70 0, 86 20" fill="none" stroke="#F2C230" stroke-width="5" stroke-linecap="round"></path></svg>
+<svg class="float" aria-hidden="true" width="70" height="70" viewBox="0 0 70 70" style="left: 9%; top: 290px; z-index: 4"><path d="M10 50 C 10 20, 40 6, 60 14 C 44 22, 34 40, 10 50 Z M10 50 C 30 46, 50 50, 62 62" fill="none" stroke="#C9E24A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+<!-- bottom row -->
+<p class="float" style="left: 4%; bottom: 44px; z-index: 6; margin: 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.05; color: #3D2A05">— Not just workers.<br>Your neighbours.</p>
+<a href="#services" style="position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: #1C1913; border: 1px solid #1C1913; color: #FBF8F2; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-decoration: none">SCROLL
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+<div class="float" style="right: 4%; bottom: 36px; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 16px; background: rgba(28,25,19,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.2); color: #FBF8F2">
+<span style="width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 14px">100% Aadhaar verified</span><span style="font-size: 12px; opacity: 0.9">Every worker, before every job</span></span>
+</div>
+</section>
+
+<!-- ============ MEET THE TRADES (illustrated) ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: #7A4E00">MEET THE HANDS</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.02; letter-spacing: -1.4px; font-weight: 800">Skilled people, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">right around the corner.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+
+<!-- Plumber -->
+<a href="customer/index.html" style="text-decoration: none; color: #1C1913; border-radius: 32px; overflow: hidden; background: #FFFFFF; border: 1px solid #EFE7DA; display: flex; flex-direction: column">
+<svg role="img" aria-label="Illustration of a plumber fixing the pipe under a sink" viewBox="0 0 400 300" style="display: block; width: 100%; height: auto; background: linear-gradient(180deg, #DCEBFF 0%, #EEF5FF 100%)">
+<g stroke="#C9DCF3" stroke-width="2"><path d="M0 60H400M0 120H400M0 180H400M60 0V250M140 0V250M220 0V250M300 0V250M380 0V250"></path></g>
+<rect x="0" y="250" width="400" height="50" fill="#B3CDEB"></rect>
+<rect x="200" y="118" width="190" height="18" rx="4" fill="#FFFFFF"></rect>
+<rect x="278" y="104" width="6" height="16" fill="#9AA7B5"></rect><rect x="270" y="100" width="22" height="6" rx="3" fill="#9AA7B5"></rect>
+<rect x="212" y="136" width="166" height="114" rx="6" fill="#EFE7DA"></rect>
+<rect x="228" y="150" width="134" height="100" rx="4" fill="#2C3440"></rect>
+<path d="M290 136 V182 a16 16 0 0 0 32 0 V172 H362" fill="none" stroke="#B9C3CF" stroke-width="11" stroke-linejoin="round"></path>
+<ellipse cx="300" cy="212" rx="4" ry="6" fill="#5EA8F0"></ellipse><ellipse cx="312" cy="228" rx="3" ry="5" fill="#5EA8F0"></ellipse><ellipse cx="290" cy="238" rx="10" ry="3" fill="#5EA8F0" opacity="0.6"></ellipse>
+<path d="M104 250 H152 V222 H122 Z" fill="#1F4F9E"></path>
+<rect x="116" y="158" width="52" height="72" rx="20" fill="#2F6FD6"></rect>
+<rect x="130" y="166" width="24" height="22" rx="4" fill="#5C93EA"></rect>
+<path d="M164 182 L232 196" stroke="#B97A55" stroke-width="11" stroke-linecap="round"></path>
+<path d="M226 198 L264 186" stroke="#5B6470" stroke-width="8" stroke-linecap="round"></path><circle cx="268" cy="184" r="8" fill="none" stroke="#5B6470" stroke-width="6"></circle>
+<circle cx="146" cy="138" r="19" fill="#B97A55"></circle>
+<path d="M126 134 a20 20 0 0 1 40 0 Z" fill="#F5A524"></path><rect x="160" y="130" width="18" height="6" rx="3" fill="#E8930C"></rect>
+</svg>
+<span style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 22px; font-weight: 800">Plumber</span><span style="font-family: 'Instrument Serif', serif; font-size: 24px">₹800<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #6F685D; font-weight: 600"> /day</span></span></span>
+<span style="font-size: 15px; line-height: 1.5; color: #4A443A">Leaking taps, blocked drains, new fittings and motor connections.</span>
+</span>
+</a>
+
+<!-- Carpenter -->
+<a href="customer/index.html" style="text-decoration: none; color: #1C1913; border-radius: 32px; overflow: hidden; background: #FFFFFF; border: 1px solid #EFE7DA; display: flex; flex-direction: column">
+<svg role="img" aria-label="Illustration of a carpenter working at a wooden workbench" viewBox="0 0 400 300" style="display: block; width: 100%; height: auto; background: linear-gradient(180deg, #F6E2D2 0%, #FBF1E8 100%)">
+<rect x="250" y="40" width="110" height="80" rx="6" fill="#FFFFFF" opacity="0.7"></rect><path d="M305 40V120M250 80H360" stroke="#F0D9C4" stroke-width="3"></path>
+<rect x="0" y="250" width="400" height="50" fill="#E3C3A2"></rect>
+<rect x="150" y="176" width="220" height="16" rx="3" fill="#A86A3D"></rect>
+<rect x="160" y="192" width="12" height="58" fill="#8A5530"></rect><rect x="348" y="192" width="12" height="58" fill="#8A5530"></rect><rect x="160" y="226" width="200" height="8" fill="#8A5530"></rect>
+<rect x="196" y="164" width="150" height="12" rx="2" fill="#E8B985"></rect>
+<path d="M268 160 L338 128 L344 136 L276 168 Z" fill="#C9CED6"></path><rect x="332" y="118" width="22" height="14" rx="5" fill="#2E2470" transform="rotate(-24 343 125)"></rect>
+<g fill="none" stroke="#C98A4E" stroke-width="3" stroke-linecap="round"><path d="M200 262 q6 -8 12 0 q6 8 12 0"></path><path d="M300 266 q5 -7 10 0"></path><path d="M240 258 q4 -6 8 0"></path></g>
+<rect x="84" y="196" width="16" height="54" rx="4" fill="#3D3830"></rect><rect x="106" y="196" width="16" height="54" rx="4" fill="#3D3830"></rect>
+<rect x="76" y="122" width="56" height="84" rx="20" fill="#F2F0EA"></rect>
+<rect x="88" y="150" width="32" height="56" rx="6" fill="#8A5A3A"></rect><rect x="96" y="160" width="16" height="10" rx="2" fill="#A86A3D"></rect>
+<path d="M128 146 L176 162" stroke="#9C6646" stroke-width="11" stroke-linecap="round"></path>
+<path d="M176 162 L188 132" stroke="#7A4E2E" stroke-width="6" stroke-linecap="round"></path><rect x="176" y="120" width="26" height="12" rx="3" fill="#5B6470" transform="rotate(22 189 126)"></rect>
+<circle cx="104" cy="102" r="19" fill="#9C6646"></circle>
+<path d="M85 98 a19 19 0 0 1 38 -2 q-10 -8 -38 2 Z" fill="#2B2420"></path>
+<path d="M96 116 q8 6 16 0" fill="none" stroke="#2B2420" stroke-width="4" stroke-linecap="round"></path>
+</svg>
+<span style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 22px; font-weight: 800">Carpenter</span><span style="font-family: 'Instrument Serif', serif; font-size: 24px">₹850<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #6F685D; font-weight: 600"> /day</span></span></span>
+<span style="font-size: 15px; line-height: 1.5; color: #4A443A">Furniture repairs, doors and hinges, shelves and custom woodwork.</span>
+</span>
+</a>
+
+<!-- Painter -->
+<a href="customer/index.html" style="text-decoration: none; color: #1C1913; border-radius: 32px; overflow: hidden; background: #FFFFFF; border: 1px solid #EFE7DA; display: flex; flex-direction: column">
+<svg role="img" aria-label="Illustration of a painter rolling fresh paint onto a wall" viewBox="0 0 400 300" style="display: block; width: 100%; height: auto; background: #F6EFE6">
+<path d="M0 0 H232 C 226 40, 238 80, 228 120 C 220 160, 236 200, 230 250 H0 Z" fill="#F7C3D9"></path>
+<path d="M214 120 v22 a4 4 0 0 0 8 0 v-22 Z M196 180 v16 a4 4 0 0 0 8 0 v-16 Z" fill="#F7C3D9"></path>
+<rect x="0" y="250" width="400" height="50" fill="#E6DCEC"></rect>
+<g stroke="#A86A3D" stroke-width="8" stroke-linecap="round"><path d="M290 250 L316 96"></path><path d="M350 250 L324 96"></path></g>
+<g stroke="#A86A3D" stroke-width="6"><path d="M298 210 H340M304 170 H334M309 132 H330"></path></g>
+<path d="M60 240 L120 240 L130 254 L50 254 Z" fill="#C9CED6"></path><path d="M66 242 L114 242 L118 248 L62 248 Z" fill="#D9478E"></path>
+<rect x="340" y="226" width="30" height="26" rx="4" fill="#6A5AE0"></rect><rect x="340" y="226" width="30" height="7" fill="#D9478E"></rect>
+<rect x="150" y="198" width="16" height="52" rx="4" fill="#4A3DB8"></rect><rect x="172" y="198" width="16" height="52" rx="4" fill="#4A3DB8"></rect>
+<rect x="142" y="124" width="56" height="84" rx="20" fill="#6A5AE0"></rect>
+<rect x="156" y="136" width="28" height="20" rx="4" fill="#8C80EA"></rect>
+<circle cx="160" cy="176" r="4" fill="#F7C3D9"></circle><circle cx="182" cy="190" r="3" fill="#F7C3D9"></circle>
+<path d="M192 140 L224 98" stroke="#C88A5E" stroke-width="11" stroke-linecap="round"></path>
+<path d="M224 98 L226 76" stroke="#5B6470" stroke-width="6" stroke-linecap="round"></path>
+<rect x="204" y="60" width="46" height="18" rx="9" fill="#D9478E"></rect>
+<circle cx="170" cy="104" r="19" fill="#C88A5E"></circle>
+<path d="M150 98 L190 98 L184 84 Q170 76 156 84 Z" fill="#FFFFFF"></path><rect x="148" y="96" width="44" height="6" rx="3" fill="#EDE6F5"></rect>
+</svg>
+<span style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 22px; font-weight: 800">Painter</span><span style="font-family: 'Instrument Serif', serif; font-size: 24px">₹[rate]<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #6F685D; font-weight: 600"> /day</span></span></span>
+<span style="font-size: 15px; line-height: 1.5; color: #4A443A">Fresh walls, primer, touch-ups and full-room colour changes.</span>
+</span>
+</a>
+
+</div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: #7A4E00">SERVICES IN LUDHIANA</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.02; letter-spacing: -1.4px; font-weight: 800">Fair rates, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">shown upfront.</span></h2>
+</div>
+<a href="customer/index.html" style="padding: 12px 20px; border-radius: 999px; border: 1px solid #E2D9C8; background: #FFFFFF; color: #1C1913; font-weight: 700; font-size: 14px; text-decoration: none">See all services →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px">
+<sc-for list="{{trades}}" as="t" hint-placeholder-count="9">
+<a href="customer/index.html" style="text-decoration: none; color: #1C1913; background: #FFFFFF; border: 1px solid #EFE7DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 12px 30px rgba(90,60,20,0.05)">
+<span style="display: flex; justify-content: space-between; align-items: flex-start">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: {{t.bg}}; color: {{t.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg>
+</span>
+<span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #EFE7DA; display: flex; align-items: center; justify-content: center; color: #4A443A" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 800">{{t.name}}</span>
+<span style="font-size: 14px; color: #6F685D">{{t.desc}}</span>
+</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1">{{t.rate}}<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #6F685D; font-weight: 600"> /day</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: #7A4E00">HOW IT WORKS</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.02; letter-spacing: -1.4px; font-weight: 800">Booked in <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">three easy steps.</span></h2>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<sc-for list="{{how}}" as="h" hint-placeholder-count="3">
+<li style="position: relative; overflow: hidden; background: {{h.bg}}; border-radius: 28px; padding: 32px; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<span aria-hidden="true" style="position: absolute; top: 4px; right: 22px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 150px; line-height: 1; color: rgba(28,25,19,0.10)">{{h.n}}</span>
+<span style="position: relative; font-size: 24px; font-weight: 800; letter-spacing: -0.4px">{{h.title}}</span>
+<span style="position: relative; font-size: 16px; line-height: 1.55; color: #3D3830">{{h.body}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 96px">
+<div style="border-radius: 32px; padding: 44px; background: linear-gradient(135deg, #EEF3DC 0%, #FDF1D2 100%); border: 1px solid #E7E2C6; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<sc-for list="{{trust}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(60,70,20,0.10)" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F5E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg>
+</span>
+<span style="font-size: 18px; font-weight: 800">{{r.title}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #3D3830">{{r.body}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+
+
+<!-- ============ FOOTER ============ -->
+<footer style="background: #1C1620; color: #D9CFC2; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px">
+<span>© 2026 Kaamzo Technologies India</span>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 20px">
+<a href="register/index.html?mode=login" style="color: #D9CFC2">Customer login</a>
+<a href="admin/index.html" style="color: #F5A524">Customer admin</a>
+<a href="customer/support.html" style="color: #D9CFC2">Help &amp; support</a>
+<a href="#terms" style="color: #D9CFC2">Terms</a>
+<a href="mailto:support@kaamzo.in" style="color: #D9CFC2">support@kaamzo.in</a>
+</nav>
+</div>
+<div aria-hidden="true" style="text-align: center; font-weight: 800; font-size: clamp(90px, 21vw, 300px); line-height: 0.8; letter-spacing: -0.06em; color: rgba(251,248,242,0.07); padding-top: 30px; margin-bottom: -0.12em">kaamzo.</div>
+</footer>
+</div>
+</template>
+<script>
+/* Kaamzo page runtime: renders the {{ }} templates used by the design files.
+   Tiny, dependency-free. Replace with your real framework (React/Next/Vue) when porting. */
+(function () {
+  window.DCLogic = class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState() {} forceUpdate() {}
+  };
+  var FULL = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g, HAS = /\{\{/;
+  var EV = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown' };
+  var BOOL = { disabled: 1, checked: 1, selected: 1, readonly: 1, required: 1, open: 1 };
+  function lit(p) {
+    if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return Number(p); return undefined;
+  }
+  function get(scope, p) {
+    p = p.trim(); var l = lit(p); if (l !== undefined || p === 'null') return l;
+    var parts = p.split('.'), cur = scope;
+    for (var i = 0; i < parts.length; i++) { if (cur == null) return undefined; cur = cur[parts[i]]; }
+    return cur;
+  }
+  function interp(str, scope) { return str.replace(ANY, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); }); }
+  var REFS, VALS;
+  function build(node, scope, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.appendChild(document.createTextNode(HAS.test(c.data) ? interp(c.data, scope) : c.data)); continue; }
+      if (c.nodeType !== 1) continue;
+      var tag = c.localName;
+      if (tag === 'sc-for') {
+        var lm = (c.getAttribute('list') || '').match(FULL), lst = (lm && get(scope, lm[1])) || [], as = c.getAttribute('as') || 'item';
+        for (var i = 0; i < lst.length; i++) { var s = Object.create(scope); s[as] = lst[i]; s.$index = i; build(c, s, out); }
+        continue;
+      }
+      if (tag === 'sc-if') { var m = (c.getAttribute('value') || '').match(FULL); if (m && get(scope, m[1])) build(c, scope, out); continue; }
+      var el = c.cloneNode(false), attrs = Array.prototype.slice.call(el.attributes);
+      for (var k = 0; k < attrs.length; k++) {
+        var n = attrs[k].name, v = attrs[k].value;
+        if (n.indexOf('hint-') === 0) { el.removeAttribute(n); continue; }
+        var fm = v.match(FULL);
+        if (fm) {
+          var val = get(scope, fm[1]);
+          if (n === 'ref') { el.removeAttribute(n); if (typeof val === 'function') REFS.push([val, el]); continue; }
+          if (EV[n]) {
+            el.removeAttribute(n);
+            if (typeof val === 'function') {
+              var evn = EV[n];
+              if (n === 'onchange' && (el.type === 'checkbox' || el.type === 'radio' || el.localName === 'select')) evn = 'change';
+              el.addEventListener(evn, val);
+            }
+            continue;
+          }
+          if (BOOL[n]) { if (val && val !== 'false') { el.setAttribute(n, ''); if (n === 'checked') VALS.push([el, true, 'checked']); } else el.removeAttribute(n); continue; }
+          if (val == null || val === false || typeof val === 'function') { el.removeAttribute(n); continue; }
+          el.setAttribute(n, String(val)); if (n === 'value') VALS.push([el, String(val), 'value']);
+          continue;
+        }
+        if (EV[n]) { el.removeAttribute(n); continue; }
+        if (HAS.test(v)) el.setAttribute(n, interp(v, scope));
+      }
+      build(c, scope, el);
+      out.appendChild(el);
+    }
+  }
+  function pathOf(n, root) { var p = []; while (n && n !== root) { p.unshift(Array.prototype.indexOf.call(n.parentNode.childNodes, n)); n = n.parentNode; } return p; }
+  function nodeAt(p, root) { var n = root; for (var i = 0; i < p.length && n; i++) n = n.childNodes[p[i]]; return n; }
+  window.Kaamzo = {
+    mount: function (Comp, props, tpl, root) {
+      var inst = new Comp(props || {}); if (!inst.state) inst.state = {};
+      function render() {
+        var act = document.activeElement, apath = act && root.contains(act) ? pathOf(act, root) : null, sel = null;
+        var valLen = (act && typeof act.value === 'string') ? act.value.length : 0;
+        try { if (act && act.selectionStart != null) sel = [act.selectionStart, act.selectionEnd]; } catch (e) {}
+        if (!sel && apath) sel = [valLen, valLen];
+        REFS = []; VALS = [];
+        var frag = document.createDocumentFragment();
+        build(tpl.content, inst.renderVals(), frag);
+        root.replaceChildren(frag);
+        VALS.forEach(function (v) { v[0][v[2]] = v[1]; });
+        REFS.forEach(function (r) { r[0](r[1]); });
+        if (apath) { var nd = nodeAt(apath, root); if (nd && nd.focus) { nd.focus(); try { if (sel && sel[0] != null) nd.setSelectionRange(sel[0], sel[1]); } catch (e) { var cv = nd.value; nd.value = ''; nd.value = cv; } } }
+      }
+      inst.setState = function (o, cb) {
+        var prev = Object.assign({}, inst.state);
+        Object.assign(inst.state, typeof o === 'function' ? o(inst.state, inst.props) : o);
+        render(); if (inst.componentDidUpdate) inst.componentDidUpdate(inst.props, prev); if (cb) cb();
+      };
+      inst.forceUpdate = render;
+      render(); if (inst.componentDidMount) inst.componentDidMount();
+      return inst;
+    }
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    var I = {
+      bolt: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+      wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+      brush: 'M18 2l4 4-10 10H8v-4L18 2z M8 16l-5 5',
+      hammer: 'M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9 M17.64 15 22 10.64 M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91',
+      brick: 'M3 4h18v16H3z M3 9h18 M3 15h18 M9 4v5 M15 9v6 M9 15v5',
+      tile: 'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z',
+      flame: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 0-3 0-6 0-9z',
+      truck: 'M1 3h15v13H1z M16 8h4l3 3v5h-7z M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+      user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4',
+      lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4',
+      pin: 'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+      alert: 'M12 9v4 M12 17h.01 M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'
+    };
+    var flowers = [];
+    var cols = ['#FFE27A', '#FFFFFF', '#F59E3B', '#F3D24E', '#E7C3F0'];
+    var seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 140; i++) {
+      var y = 440 + rnd() * 78;
+      flowers.push({ x: Math.round(rnd() * 1440), y: Math.round(y), r: (1.5 + (y - 440) / 20).toFixed(1), c: cols[Math.floor(rnd() * cols.length)] });
+    }
+    return {
+      noSubmit: function (e) { e.preventDefault(); },
+      flowers: flowers,
+      trades: [
+        { name: 'Electrician', desc: 'Wiring, MCB & fans', rate: '₹850', icon: I.bolt, bg: '#FFF0BF', fg: '#6B4600' },
+        { name: 'Plumber', desc: 'Pipes, taps & motors', rate: '₹800', icon: I.wrench, bg: '#DCEBFF', fg: '#123A6B' },
+        { name: 'Carpenter', desc: 'Woodwork & doors', rate: '₹850', icon: I.hammer, bg: '#F6E2D2', fg: '#6B3612' },
+        { name: 'Painter', desc: 'Wall painting', rate: '₹[rate]', icon: I.brush, bg: '#FBE0EE', fg: '#6B1A45' },
+        { name: 'Mason', desc: 'Brickwork & plaster', rate: '₹900', icon: I.brick, bg: '#EDE6DA', fg: '#4A3A24' },
+        { name: 'Tile worker', desc: 'Flooring & tiles', rate: '₹[rate]', icon: I.tile, bg: '#DDF2EC', fg: '#11524A' },
+        { name: 'Welder', desc: 'Metal & fabrication', rate: '₹[rate]', icon: I.flame, bg: '#FFE1D2', fg: '#7A2E0E' },
+        { name: 'Loader / mover', desc: 'Shifting goods', rate: '₹[rate]', icon: I.truck, bg: '#E3E0FF', fg: '#2E2470' },
+        { name: 'Helper', desc: 'General labour', rate: '₹600', icon: I.user, bg: '#E6F1D6', fg: '#2F4A12' }
+      ],
+      how: [
+        { n: '1', title: 'Tell us the job', body: 'Search the work you need. We only look within 10 km, so help arrives fast.', bg: '#DCEAF5' },
+        { n: '2', title: 'Pick from your top 5', body: 'Nearby workers ranked by skill, distance, ratings and Aadhaar verification.', bg: '#FCEBCB' },
+        { n: '3', title: 'Pay when it is done', body: 'Money waits in escrow. Share your 4-digit OTP and the worker is paid by UPI.', bg: '#E4EED2' }
+      ],
+      trust: [
+        { title: 'Aadhaar verified', body: 'Every worker checks ID and face before taking jobs.', icon: I.shield },
+        { title: 'Escrow payments', body: 'Money is released only with your OTP.', icon: I.lock },
+        { title: 'Live GPS on every job', body: 'Both sides see where the job is in real time.', icon: I.pin },
+        { title: 'One-tap SOS', body: 'Call 112 straight from an active job.', icon: I.alert }
+      ],
+      perks: [
+        { title: 'Free registration', body: 'Phone number and UPI ID is all you need.' },
+        { title: 'Jobs within 10 km', body: 'Less travel, more jobs in a day.' },
+        { title: 'Paid straight to UPI', body: 'PhonePe, GPay or Paytm, as soon as the customer confirms.' },
+        { title: 'Bonuses as you grow', body: 'Milestone bonus ladder from 10 to 100 jobs.' }
+      ]
+    };
+  }
+}
+Kaamzo.mount(Component, {}, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
